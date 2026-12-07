@@ -30,7 +30,14 @@ async function runScan(id: string, url: string) {
     });
     const page = await browser.newPage();
     await page.setViewport({ width: 1440, height: 900 });
-    await page.goto(url, { waitUntil: "networkidle2", timeout: 45000 });
+    const resp = await page.goto(url, { waitUntil: "networkidle2", timeout: 45000 });
+    const httpStatus = resp ? resp.status() : 0;
+    const probe = await page.evaluate(() => ({ title: document.title || "",
+      els: document.querySelectorAll("*").length, links: document.querySelectorAll("a[href]").length }));
+    const blockedTitle = /just a moment|attention required|access denied|acc[eè]s (bloqu|refus)|captcha|are you a robot|maintenance|invalid url|request blocked|forbidden|pardon our interruption/i;
+    if (httpStatus >= 400 || blockedTitle.test(probe.title) || (probe.els < 80 && probe.links < 4)) {
+      throw new Error(`Blocked: the site served a bot-protection or error page instead of its content (HTTP ${httpStatus}, title "${probe.title.slice(0, 60)}", ${probe.els} elements). No result was produced and nothing can be charged. Allow our scanner in your firewall or scan a page that is not behind bot protection.`);
+    }
     await page.addScriptTag({ content: axeSource() });
     const raw = await page.evaluate(async () => {
       const w = window as any;
