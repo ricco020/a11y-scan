@@ -1,4 +1,4 @@
-import ScanForm from "../ScanForm";
+import ScanForm from "../../ScanForm";
 import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Test accessibilité site web gratuit (WCAG 2.2, RGAA) | Site Access Check",
