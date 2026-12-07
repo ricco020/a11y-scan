@@ -5,6 +5,9 @@
 ## Free scan (no account)
 - [Free WCAG 2.2 scan](https://siteaccesscheck.com/en): enter a URL, get the number of violations by severity (critical / serious / moderate / minor). No account needed.
 
+## For AI agents (MCP)
+- Remote MCP server: https://siteaccesscheck.com/mcp (Streamable HTTP, tools scan_accessibility and get_scan_result, 10 free scans per day per IP). Claude Code: `claude mcp add --transport http a11y https://siteaccesscheck.com/mcp`
+
 ## Paid offers
 - Full report, 49 EUR one-time: every violation, its severity, the failing elements and how to fix them, delivered immediately after payment with the applicable law for your country.
 - Weekly monitoring, 19 EUR / month / site: a fresh scan every week with a dated history (EAA / BFSG / ADA evidence trail). Cancel anytime via Stripe.
