@@ -1,0 +1,28 @@
+import ScanForm from "../ScanForm";
+const t = {
+  h1: "Gratis WCAG 2.2-tillganglighetsskanning av din webbplats",
+  sub: "Automatiserad teknisk skanning med axe-core i en riktig webblasare. Inget konto behovs. Antal overtradelser per allvarlighetsgrad, sedan fullstandig rapport eller veckovis overvakning nar du vill.",
+  scan: "Skanna min sajt gratis",
+  scanning: "Skanning köas...",
+  disc: "Automatiserad teknisk rapport. Tacker del av WCAG-kriterierna, ar inte juridisk radgivning.",
+  p1h: "Fullstandig rapport - 49 EUR", p1: "Fullstandig WCAG 2.2-rapport for en URL: varje overtradelse, dess allvarlighetsgrad, berorda element och hur de atgardas. Levereras direkt efter betalning, med gellande lag i ditt land.",
+  p2h: "Veckoovervakning - 19 EUR / manad / sajt", p2: "En ny skanning varje vecka med daterad historik, sa att du kan bevisa uppföljningen av atgarder (EAA / BFSG / ADA-bevis). Uppsagning nar som helst.",
+  p3h: "Erbjudande for byraer", p3: "White-label-overvakning och rapporter for flera kundsajter. Kontakta oss for offert.",
+  laws: "Tillganglighetslagar per land (EAA, BFSG, ADA...)",
+  legal: "Juridisk information, villkor och integritet",
+};
+export default function SV() {
+  return (
+    <div>
+      <p><a href="/fr">FR</a> | <a href="/nl">NL</a> | <a href="/it">IT</a> | <a href="/es">ES</a> | SV | <a href="/de">DE</a> | <a href="/en">EN</a></p>
+      <h1>{t.h1}</h1>
+      <p>{t.sub}</p>
+      <div className="card"><ScanForm locale="sv" t={t} /></div>
+      <p><em>{t.disc}</em></p>
+      <div className="card"><h2>{t.p1h}</h2><p>{t.p1}</p></div>
+      <div className="card"><h2>{t.p2h}</h2><p>{t.p2}</p></div>
+      <div className="card"><h2>{t.p3h}</h2><p>{t.p3}</p></div>
+      <p><a href="/sv/laws">{t.laws}</a> | <a href="/sv/legal">{t.legal}</a></p>
+    </div>
+  );
+}

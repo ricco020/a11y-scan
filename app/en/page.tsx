@@ -14,7 +14,7 @@ const t = {
 export default function En() {
   return (
     <div>
-      <p><a href="/de">DE</a> | EN</p>
+      <p><a href="/fr">FR</a> | <a href="/nl">NL</a> | <a href="/it">IT</a> | <a href="/es">ES</a> | <a href="/sv">SV</a> | <a href="/de">DE</a> | EN</p>
       <h1>{t.h1}</h1>
       <p>{t.sub}</p>
       <div className="card"><ScanForm locale="en" t={t} /></div>

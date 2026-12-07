@@ -11,7 +11,7 @@ const rows: [string, string, string][] = [
 export default function LawsEn() {
   return (
     <div>
-      <p><a href="/en">Home</a> | <a href="/de/laws">DE</a></p>
+      <p><a href="/fr/laws">FR</a> | <a href="/nl/laws">NL</a> | <a href="/it/laws">IT</a> | <a href="/es/laws">ES</a> | <a href="/sv/laws">SV</a> | <a href="/de/laws">DE</a> | EN</p>
       <h1>Web accessibility laws by country (EAA, BFSG, ADA)</h1>
       <p>The European Accessibility Act applies since 28 June 2025 to e-commerce and digital services offered to EU consumers. Scan your site free, then get the full report or weekly monitoring.</p>
       <table style={{ width: "100%", borderCollapse: "collapse" }}>

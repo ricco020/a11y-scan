@@ -1,7 +1,7 @@
 export default function LegalEn() {
   return (
     <div>
-      <p><a href="/en">Home</a> | <a href="/de/legal">DE</a></p>
+      <p><a href="/fr/legal">FR</a> | <a href="/nl/legal">NL</a> | <a href="/it/legal">IT</a> | <a href="/es/legal">ES</a> | <a href="/sv/legal">SV</a> | <a href="/de/legal">DE</a> | EN</p>
       <h1>Legal notice, terms of sale and privacy</h1>
       <div className="card">
         <h2>Publisher</h2>

@@ -11,7 +11,7 @@ const rows: [string, string][] = [
 export default function LawsDe() {
   return (
     <div>
-      <p><a href="/de">Start</a> | <a href="/en/laws">EN</a></p>
+      <p><a href="/fr/laws">FR</a> | <a href="/nl/laws">NL</a> | <a href="/it/laws">IT</a> | <a href="/es/laws">ES</a> | <a href="/sv/laws">SV</a> | DE | <a href="/en/laws">EN</a></p>
       <h1>Barrierefreiheitsgesetze nach Land (EAA, BFSG, ADA)</h1>
       <p>Der European Accessibility Act gilt seit 28. Juni 2025 fuer E-Commerce und digitale Dienste fuer EU-Verbraucher. Scannen Sie Ihre Seite kostenlos und holen Sie dann den vollstaendigen Bericht oder die woechentliche Ueberwachung.</p>
       <table style={{ width: "100%", borderCollapse: "collapse" }}>
