@@ -1,0 +1,23 @@
+{
+  "name": "a11y-scan",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start -p ${PORT:-3119}"
+  },
+  "dependencies": {
+    "axe-core": "^4.10.2",
+    "next": "^15.1.0",
+    "puppeteer-core": "^23.11.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.0"
+  }
+}

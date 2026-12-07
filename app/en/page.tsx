@@ -1,0 +1,28 @@
+import ScanForm from "../ScanForm";
+const t = {
+  h1: "Free WCAG 2.2 accessibility scan of your website",
+  sub: "Automated technical scan with axe-core in a real browser. No account needed. Get the number of violations by severity, then the full report or weekly monitoring when you are ready.",
+  scan: "Scan my site free",
+  scanning: "Scan queued...",
+  disc: "Automated technical report. It covers part of the WCAG criteria and is not legal advice.",
+  p1h: "Full report - 49 EUR", p1: "Complete WCAG 2.2 report for one URL: every violation, its severity, the failing elements and how to fix them. Delivered immediately after payment, with the applicable law for your country.",
+  p2h: "Weekly monitoring - 19 EUR / month / site", p2: "A fresh scan every week with a dated history, so you can prove the follow-up of fixes (EAA / BFSG / ADA evidence trail). Cancel anytime.",
+  p3h: "Agency offer", p3: "White-label multi-site monitoring and reports for your clients. Contact us for a quote.",
+  laws: "Accessibility laws by country (EAA, BFSG, ADA...)",
+  legal: "Legal notice, terms and privacy",
+};
+export default function En() {
+  return (
+    <div>
+      <p><a href="/de">DE</a> | EN</p>
+      <h1>{t.h1}</h1>
+      <p>{t.sub}</p>
+      <div className="card"><ScanForm locale="en" t={t} /></div>
+      <p><em>{t.disc}</em></p>
+      <div className="card"><h2>{t.p1h}</h2><p>{t.p1}</p></div>
+      <div className="card"><h2>{t.p2h}</h2><p>{t.p2}</p></div>
+      <div className="card"><h2>{t.p3h}</h2><p>{t.p3}</p></div>
+      <p><a href="/en/laws">{t.laws}</a> | <a href="/en/legal">{t.legal}</a></p>
+    </div>
+  );
+}

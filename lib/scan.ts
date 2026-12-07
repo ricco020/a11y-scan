@@ -1,0 +1,62 @@
+import puppeteer from "puppeteer-core";
+import fs from "fs";
+import { readJson, writeJson, ScanRecord, ScanResult } from "./store";
+let AXE = "";
+function axeSource() { if (!AXE) AXE = fs.readFileSync(require("path").join(process.cwd(), "node_modules/axe-core/axe.min.js"), "utf8"); return AXE; }
+const EXEC = process.env.CHROME_PATH || "/usr/bin/google-chrome";
+// One scan at a time on the VPS (RAM): a promise chain serializes them.
+let chain: Promise<void> = Promise.resolve();
+export function enqueueScan(rec: ScanRecord) {
+  chain = chain.then(() => runScan(rec.id, rec.url)).catch(() => {});
+}
+export function validUrl(u: string): string | null {
+  try {
+    const x = new URL(u);
+    if (!/^https?:$/.test(x.protocol)) return null;
+    if (!x.hostname.includes(".") || x.hostname.length > 200) return null;
+    return x.toString();
+  } catch { return null; }
+}
+async function runScan(id: string, url: string) {
+  const rec = readJson<Record<string, ScanRecord>>("scans.json", {})[id];
+  if (!rec) return;
+  const all = readJson<Record<string, ScanRecord>>("scans.json", {});
+  all[id] = { ...rec, status: "running" }; writeJson("scans.json", all);
+  let browser;
+  try {
+    browser = await puppeteer.launch({
+      executablePath: EXEC, headless: true,
+      args: ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu", "--mute-audio"],
+    });
+    const page = await browser.newPage();
+    await page.setViewport({ width: 1440, height: 900 });
+    await page.goto(url, { waitUntil: "networkidle2", timeout: 45000 });
+    await page.addScriptTag({ content: axeSource() });
+    const raw = await page.evaluate(async () => {
+      const w = window as any;
+      const base = { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] } };
+      try {
+        const with22 = { runOnly: { type: "tag", values: [...base.runOnly.values, "wcag22aa"] } };
+        return await w.axe.run(document, with22);
+      } catch { return await w.axe.run(document, base); }
+    });
+    const counts: Record<string, number> = {};
+    const violations = (raw.violations as any[]).map((v) => {
+      counts[v.impact] = (counts[v.impact] || 0) + 1;
+      return { id: v.id, impact: v.impact, description: v.description, helpUrl: v.helpUrl,
+        nodes: v.nodes.length, targets: v.nodes.slice(0, 5).map((n: any) => (n.target || []).join(" ")) };
+    });
+    const result: ScanResult = {
+      url, scannedAt: new Date().toISOString(), tool: "axe-core " + (raw as any).version || "axe-core",
+      wcag: "WCAG 2.2 (2.1 A/AA tags + 2.2 AA where supported)",
+      counts, totalViolations: violations.length, violations,
+    };
+    const done = readJson<Record<string, ScanRecord>>("scans.json", {});
+    done[id] = { ...rec, status: "done", finishedAt: result.scannedAt, result };
+    writeJson("scans.json", done);
+  } catch (e: any) {
+    const done = readJson<Record<string, ScanRecord>>("scans.json", {});
+    done[id] = { ...rec, status: "error", finishedAt: new Date().toISOString(), error: String(e && (e.stack || e.message) || e).slice(0, 400) };
+    writeJson("scans.json", done);
+  } finally { try { await browser?.close(); } catch {} }
+}

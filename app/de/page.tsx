@@ -1,0 +1,28 @@
+import ScanForm from "../ScanForm";
+const t = {
+  h1: "Kostenloser WCAG-2.2-Barrierefreiheits-Scan Ihrer Website",
+  sub: "Automatisierter technischer Scan mit axe-core in einem echten Browser. Kein Konto noetig. Sie erhalten die Anzahl der Verstösse nach Schweregrad, danach auf Wunsch den vollstaendigen Bericht oder die woechentliche Ueberwachung.",
+  scan: "Meine Seite kostenlos scannen",
+  scanning: "Scan in Warteschlange...",
+  disc: "Automatisierter technischer Bericht. Er deckt einen Teil der WCAG-Kriterien ab und ist keine Rechtsberatung.",
+  p1h: "Vollstaendiger Bericht - 49 EUR", p1: "Vollstaendiger WCAG-2.2-Bericht fuer eine URL: jeder Verstoss, sein Schweregrad, die betroffenen Elemente und die Korrektur. Sofort nach Zahlung, mit dem fuer Ihr Land geltenden Gesetz.",
+  p2h: "Woechentliche Ueberwachung - 19 EUR / Monat / Seite", p2: "Jede Woche ein neuer Scan mit datierter Historie, damit Sie die Behebung nachweisen koennen (EAA / BFSG / ADA Nachweis). Jederzeit kuendbar.",
+  p3h: "Agentur-Angebot", p3: "White-Label-Monitoring und Berichte fuer mehrere Kunden-Sites. Kontaktieren Sie uns fuer ein Angebot.",
+  laws: "Barrierefreiheitsgesetze nach Land (EAA, BFSG, ADA...)",
+  legal: "Impressum, AGB und Datenschutz",
+};
+export default function De() {
+  return (
+    <div>
+      <p>DE | <a href="/en">EN</a></p>
+      <h1>{t.h1}</h1>
+      <p>{t.sub}</p>
+      <div className="card"><ScanForm locale="de" t={t} /></div>
+      <p><em>{t.disc}</em></p>
+      <div className="card"><h2>{t.p1h}</h2><p>{t.p1}</p></div>
+      <div className="card"><h2>{t.p2h}</h2><p>{t.p2}</p></div>
+      <div className="card"><h2>{t.p3h}</h2><p>{t.p3}</p></div>
+      <p><a href="/de/laws">{t.laws}</a> | <a href="/de/legal">{t.legal}</a></p>
+    </div>
+  );
+}
