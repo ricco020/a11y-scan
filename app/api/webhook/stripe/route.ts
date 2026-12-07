@@ -13,10 +13,12 @@ export async function POST(req: NextRequest) {
   const raw = await req.text();
   const sig = req.headers.get("stripe-signature") || "";
   const secret = process.env.STRIPE_WEBHOOK_SECRET || "";
-  if (secret && !verify(raw, sig, secret)) return NextResponse.json({ error: "bad sig" }, { status: 400 });
+  if (!secret || !verify(raw, sig, secret)) return NextResponse.json({ error: "bad sig" }, { status: 400 });
   const ev = JSON.parse(raw);
-  if (ev.type === "checkout.session.completed" || ev.type === "checkout.session.async_payment_succeeded") {
-    const s = ev.data.object;
+  const s0 = ev.data?.object || {};
+  const settled = ev.type === "checkout.session.async_payment_succeeded" || s0.payment_status === "paid" || s0.payment_status === "no_payment_required";
+  if ((ev.type === "checkout.session.completed" || ev.type === "checkout.session.async_payment_succeeded") && settled) {
+    const s = s0;
     appendLine("orders.jsonl", JSON.stringify({
       at: new Date().toISOString(), sessionId: s.id, status: "paid", mode: s.mode,
       plan: s.metadata?.plan, scanId: s.metadata?.scanId, projet: s.metadata?.projet,
