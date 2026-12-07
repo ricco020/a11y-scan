@@ -1,4 +1,11 @@
 import ScanForm from "../ScanForm";
+import type { Metadata } from "next";
+export const metadata: Metadata = {
+  title: "Verifica accessibilità sito gratis (WCAG 2.2) | Site Access Check",
+  description: "Verifica gratis l'accessibilità del tuo sito: scansione WCAG 2.2 con axe-core in un browser reale, senza account. Violazioni per gravità, poi report completo (49 EUR) o monitoraggio settimanale.",
+  alternates: { canonical: "https://siteaccesscheck.com/it", languages: { "en": "https://siteaccesscheck.com/en","de": "https://siteaccesscheck.com/de","fr": "https://siteaccesscheck.com/fr","nl": "https://siteaccesscheck.com/nl","it": "https://siteaccesscheck.com/it","es": "https://siteaccesscheck.com/es","sv": "https://siteaccesscheck.com/sv", "x-default": "https://siteaccesscheck.com/en" } },
+  openGraph: { title: "Verifica accessibilità sito gratis (WCAG 2.2) | Site Access Check", description: "Verifica gratis l'accessibilità del tuo sito: scansione WCAG 2.2 con axe-core in un browser reale, senza account. Violazioni per gravità, poi report completo (49 EUR) o monitoraggio settimanale.", url: "https://siteaccesscheck.com/it", siteName: "Site Access Check", type: "website" },
+};
 const t = {
   h1: "Scan gratuito di accessibilita WCAG 2.2 del tuo sito",
   sub: "Scansione tecnica automatizzata con axe-core in un browser reale. Senza account. Numero di violazioni per gravita, poi il rapporto completo o il monitoraggio settimanale quando vuoi.",

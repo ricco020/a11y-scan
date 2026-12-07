@@ -1,4 +1,11 @@
 import ScanForm from "../ScanForm";
+import type { Metadata } from "next";
+export const metadata: Metadata = {
+  title: "Testa tillgänglighet på webbplats gratis (WCAG 2.2) | Site Access Check",
+  description: "Testa webbplatsens tillgänglighet gratis: WCAG 2.2-skanning med axe-core i en riktig webbläsare, utan konto. Överträdelser efter allvarlighetsgrad, sedan fullständig rapport (49 EUR) eller veckovis övervakning.",
+  alternates: { canonical: "https://siteaccesscheck.com/sv", languages: { "en": "https://siteaccesscheck.com/en","de": "https://siteaccesscheck.com/de","fr": "https://siteaccesscheck.com/fr","nl": "https://siteaccesscheck.com/nl","it": "https://siteaccesscheck.com/it","es": "https://siteaccesscheck.com/es","sv": "https://siteaccesscheck.com/sv", "x-default": "https://siteaccesscheck.com/en" } },
+  openGraph: { title: "Testa tillgänglighet på webbplats gratis (WCAG 2.2) | Site Access Check", description: "Testa webbplatsens tillgänglighet gratis: WCAG 2.2-skanning med axe-core i en riktig webbläsare, utan konto. Överträdelser efter allvarlighetsgrad, sedan fullständig rapport (49 EUR) eller veckovis övervakning.", url: "https://siteaccesscheck.com/sv", siteName: "Site Access Check", type: "website" },
+};
 const t = {
   h1: "Gratis WCAG 2.2-tillganglighetsskanning av din webbplats",
   sub: "Automatiserad teknisk skanning med axe-core i en riktig webblasare. Inget konto behovs. Antal overtradelser per allvarlighetsgrad, sedan fullstandig rapport eller veckovis overvakning nar du vill.",

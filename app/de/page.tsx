@@ -1,4 +1,11 @@
 import ScanForm from "../ScanForm";
+import type { Metadata } from "next";
+export const metadata: Metadata = {
+  title: "Barrierefreiheit Website prüfen kostenlos (BFSG, WCAG 2.2) | Site Access Check",
+  description: "Barrierefreiheit Ihrer Website kostenlos prüfen: WCAG-2.2-Check mit axe-core im echten Browser, ohne Konto. Verstösse nach Schweregrad, dann Bericht (49 EUR) oder wöchentliche Überwachung als BFSG-Nachweis.",
+  alternates: { canonical: "https://siteaccesscheck.com/de", languages: { "en": "https://siteaccesscheck.com/en","de": "https://siteaccesscheck.com/de","fr": "https://siteaccesscheck.com/fr","nl": "https://siteaccesscheck.com/nl","it": "https://siteaccesscheck.com/it","es": "https://siteaccesscheck.com/es","sv": "https://siteaccesscheck.com/sv", "x-default": "https://siteaccesscheck.com/en" } },
+  openGraph: { title: "Barrierefreiheit Website prüfen kostenlos (BFSG, WCAG 2.2) | Site Access Check", description: "Barrierefreiheit Ihrer Website kostenlos prüfen: WCAG-2.2-Check mit axe-core im echten Browser, ohne Konto. Verstösse nach Schweregrad, dann Bericht (49 EUR) oder wöchentliche Überwachung als BFSG-Nachweis.", url: "https://siteaccesscheck.com/de", siteName: "Site Access Check", type: "website" },
+};
 const t = {
   h1: "Kostenloser WCAG-2.2-Barrierefreiheits-Scan Ihrer Website",
   sub: "Automatisierter technischer Scan mit axe-core in einem echten Browser. Kein Konto noetig. Sie erhalten die Anzahl der Verstösse nach Schweregrad, danach auf Wunsch den vollstaendigen Bericht oder die woechentliche Ueberwachung.",
