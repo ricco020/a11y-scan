@@ -62,7 +62,7 @@ async function runScan(id: string, url: string) {
         html: v.nodes.slice(0, 25).map((n: any) => String(n.html || "").slice(0, 200)) };
     });
     const result: ScanResult = {
-      url, scannedAt: new Date().toISOString(), tool: "axe-core " + (raw as any).version || "axe-core",
+      url, scannedAt: new Date().toISOString(), tool: "axe-core " + (((raw as any).testEngine && (raw as any).testEngine.version) || "4.14"),
       wcag: "WCAG 2.2 (2.1 A/AA tags + 2.2 AA where supported)",
       counts, totalViolations: violations.length, violations,
     };
