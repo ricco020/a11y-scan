@@ -1,3 +1,9 @@
+import type { Metadata } from "next";
+export const metadata: Metadata = {
+  title: "Tillgänglighetslagar per land för webbplatser (EAA 2025) | Site Access Check",
+  description: "European Accessibility Act sedan 28 juni 2025, BFSG, ADA: vilken lag gäller för din webbplats, land för land, och gratis WCAG 2.2-test.",
+  alternates: { canonical: "https://siteaccesscheck.com/sv/laws", languages: { "en": "https://siteaccesscheck.com/en/laws","de": "https://siteaccesscheck.com/de/laws","fr": "https://siteaccesscheck.com/fr/laws","nl": "https://siteaccesscheck.com/nl/laws","it": "https://siteaccesscheck.com/it/laws","es": "https://siteaccesscheck.com/es/laws","sv": "https://siteaccesscheck.com/sv/laws", "x-default": "https://siteaccesscheck.com/en/laws" } },
+};
 const rows: [string, string][] = [
   ["Germany", "BFSG (Barrierefreiheitsstaerkungsgesetz), in force since 28/06/2025; private companies can receive Abmahnungen under UWG."],
   ["France", "Law 2005-102 and RGAA for public sites; private e-commerce under EAA scope since 28/06/2025."],

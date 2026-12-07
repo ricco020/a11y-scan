@@ -1,3 +1,9 @@
+import type { Metadata } from "next";
+export const metadata: Metadata = {
+  title: "BFSG Website: Anforderungen und Gesetze nach Land (EAA, ADA) | Site Access Check",
+  description: "BFSG seit 28.06.2025: welche Anforderungen für Ihre Website gelten, Barrierefreiheitsgesetze nach Land (EAA, ADA) und kostenloser WCAG-2.2-Check Ihrer Seite.",
+  alternates: { canonical: "https://siteaccesscheck.com/de/laws", languages: { "en": "https://siteaccesscheck.com/en/laws","de": "https://siteaccesscheck.com/de/laws","fr": "https://siteaccesscheck.com/fr/laws","nl": "https://siteaccesscheck.com/nl/laws","it": "https://siteaccesscheck.com/it/laws","es": "https://siteaccesscheck.com/es/laws","sv": "https://siteaccesscheck.com/sv/laws", "x-default": "https://siteaccesscheck.com/en/laws" } },
+};
 const rows: [string, string][] = [
   ["Deutschland", "BFSG (Barrierefreiheitsstaerkungsgesetz), in Kraft seit 28.06.2025; Privatunternehmen koennen Abmahnungen nach UWG erhalten."],
   ["Frankreich", "Gesetz 2005-102 und RGAA fuer oeffentliche Seiten; privater Online-Handel seit 28.06.2025 im EAA-Anwendungsbereich."],
