@@ -1,74 +1,104 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
-const DISC = "Automated technical report. Covers part of the WCAG 2.2 criteria. Not legal advice.";
+type T = { [k: string]: string };
+const TX: Record<string, T> = {
+  en: { home: "Home", status: "Status", disc: "Automated technical report. Covers part of the WCAG 2.2 criteria. Not legal advice.", found: "rules failed", rule: "Rule", impact: "Impact", desc: "Description", el: "Elements", where: "Where and how to fix", lock: "Free scan: every failed rule and how many elements are affected. The full report adds the exact location of each element (CSS selector, HTML snippet) and the fix to apply, ready to hand to a developer.", buyH: "Get the full report or monitoring", report: "Full WCAG 2.2 report: 49 EUR (one-time)", monitor: "Weekly monitoring: 19 EUR / month", confirming: "Payment received by Stripe, unlocking the report (a few seconds)...", unlocked: "Payment confirmed. Full report unlocked.", none: "No automated violation found on this page. Automated tools catch part of the issues only: a manual check is still advised.", print: "Print / save as PDF", pending: "Scan in progress, this page refreshes automatically." },
+  fr: { home: "Accueil", status: "Statut", disc: "Rapport technique automatisé. Couvre une partie des critères WCAG 2.2. Pas un avis juridique.", found: "règles en échec", rule: "Règle", impact: "Gravité", desc: "Description", el: "Éléments", where: "Où et comment corriger", lock: "Scan gratuit : chaque règle en échec et le nombre d'éléments touchés. Le rapport complet ajoute l'emplacement exact de chaque élément (sélecteur CSS, extrait HTML) et la correction à appliquer, prêt à transmettre au développeur.", buyH: "Obtenir le rapport complet ou la surveillance", report: "Rapport WCAG 2.2 complet : 49 EUR (paiement unique)", monitor: "Surveillance hebdomadaire : 19 EUR / mois", confirming: "Paiement reçu par Stripe, déverrouillage du rapport (quelques secondes)...", unlocked: "Paiement confirmé. Rapport complet déverrouillé.", none: "Aucune violation automatique détectée sur cette page. Les outils automatiques ne voient qu'une partie des problèmes : une vérification manuelle reste conseillée.", print: "Imprimer / enregistrer en PDF", pending: "Scan en cours, cette page se met à jour toute seule." },
+  de: { home: "Start", status: "Status", disc: "Automatisierter technischer Bericht. Deckt einen Teil der WCAG-2.2-Kriterien ab. Keine Rechtsberatung.", found: "Regeln verletzt", rule: "Regel", impact: "Schwere", desc: "Beschreibung", el: "Elemente", where: "Fundstelle und Korrektur", lock: "Kostenloser Scan: jede verletzte Regel und die Zahl betroffener Elemente. Der vollständige Bericht nennt die genaue Stelle jedes Elements (CSS-Selektor, HTML-Ausschnitt) und die nötige Korrektur, bereit für Ihre Entwickler.", buyH: "Vollständigen Bericht oder Überwachung erhalten", report: "Vollständiger WCAG-2.2-Bericht: 49 EUR (einmalig)", monitor: "Wöchentliche Überwachung: 19 EUR / Monat", confirming: "Zahlung bei Stripe eingegangen, Bericht wird freigeschaltet (einige Sekunden)...", unlocked: "Zahlung bestätigt. Vollständiger Bericht freigeschaltet.", none: "Keine automatisch erkennbaren Verstöße auf dieser Seite. Automatische Tools finden nur einen Teil der Probleme: eine manuelle Prüfung bleibt ratsam.", print: "Drucken / als PDF speichern", pending: "Scan läuft, diese Seite aktualisiert sich automatisch." },
+  es: { home: "Inicio", status: "Estado", disc: "Informe técnico automatizado. Cubre parte de los criterios WCAG 2.2. No es asesoramiento jurídico.", found: "reglas incumplidas", rule: "Regla", impact: "Gravedad", desc: "Descripción", el: "Elementos", where: "Dónde y cómo corregir", lock: "Escaneo gratuito: cada regla incumplida y cuántos elementos afecta. El informe completo añade la ubicación exacta de cada elemento (selector CSS, fragmento HTML) y la corrección a aplicar, listo para su desarrollador.", buyH: "Obtener el informe completo o la supervisión", report: "Informe WCAG 2.2 completo: 49 EUR (pago único)", monitor: "Supervisión semanal: 19 EUR / mes", confirming: "Pago recibido por Stripe, desbloqueando el informe (unos segundos)...", unlocked: "Pago confirmado. Informe completo desbloqueado.", none: "No se detectó ninguna infracción automática en esta página. Las herramientas automáticas solo detectan parte de los problemas: se aconseja una revisión manual.", print: "Imprimir / guardar como PDF", pending: "Escaneo en curso, esta página se actualiza sola." },
+  it: { home: "Home", status: "Stato", disc: "Rapporto tecnico automatizzato. Copre parte dei criteri WCAG 2.2. Non è una consulenza legale.", found: "regole non rispettate", rule: "Regola", impact: "Gravità", desc: "Descrizione", el: "Elementi", where: "Dove e come correggere", lock: "Scansione gratuita: ogni regola non rispettata e quanti elementi coinvolge. Il rapporto completo aggiunge la posizione esatta di ogni elemento (selettore CSS, estratto HTML) e la correzione da applicare, pronto per lo sviluppatore.", buyH: "Ottieni il rapporto completo o il monitoraggio", report: "Rapporto WCAG 2.2 completo: 49 EUR (una tantum)", monitor: "Monitoraggio settimanale: 19 EUR / mese", confirming: "Pagamento ricevuto da Stripe, sblocco del rapporto (pochi secondi)...", unlocked: "Pagamento confermato. Rapporto completo sbloccato.", none: "Nessuna violazione automatica rilevata su questa pagina. Gli strumenti automatici rilevano solo parte dei problemi: resta consigliato un controllo manuale.", print: "Stampa / salva in PDF", pending: "Scansione in corso, la pagina si aggiorna da sola." },
+  nl: { home: "Home", status: "Status", disc: "Geautomatiseerd technisch rapport. Dekt een deel van de WCAG 2.2-criteria. Geen juridisch advies.", found: "regels geschonden", rule: "Regel", impact: "Ernst", desc: "Beschrijving", el: "Elementen", where: "Waar en hoe herstellen", lock: "Gratis scan: elke geschonden regel en hoeveel elementen geraakt zijn. Het volledige rapport voegt de exacte plek van elk element toe (CSS-selector, HTML-fragment) en de oplossing, klaar voor uw ontwikkelaar.", buyH: "Volledig rapport of monitoring", report: "Volledig WCAG 2.2-rapport: 49 EUR (eenmalig)", monitor: "Wekelijkse monitoring: 19 EUR / maand", confirming: "Betaling ontvangen door Stripe, rapport wordt ontgrendeld (enkele seconden)...", unlocked: "Betaling bevestigd. Volledig rapport ontgrendeld.", none: "Geen automatisch detecteerbare overtreding op deze pagina. Automatische tools vinden slechts een deel van de problemen: handmatige controle blijft aangeraden.", print: "Afdrukken / opslaan als PDF", pending: "Scan bezig, deze pagina ververst automatisch." },
+  sv: { home: "Hem", status: "Status", disc: "Automatiserad teknisk rapport. Täcker en del av WCAG 2.2-kriterierna. Ingen juridisk rådgivning.", found: "regler bryts", rule: "Regel", impact: "Allvar", desc: "Beskrivning", el: "Element", where: "Var och hur du åtgärdar", lock: "Gratis skanning: varje regel som bryts och hur många element som berörs. Den fullständiga rapporten lägger till exakt plats för varje element (CSS-selektor, HTML-utdrag) och åtgärden, redo för din utvecklare.", buyH: "Få hela rapporten eller bevakning", report: "Fullständig WCAG 2.2-rapport: 49 EUR (engångsbelopp)", monitor: "Veckovis bevakning: 19 EUR / månad", confirming: "Betalning mottagen av Stripe, rapporten låses upp (några sekunder)...", unlocked: "Betalning bekräftad. Hela rapporten upplåst.", none: "Inga automatiskt upptäckbara överträdelser på sidan. Automatiska verktyg hittar bara en del av problemen: manuell kontroll rekommenderas.", print: "Skriv ut / spara som PDF", pending: "Skanning pågår, sidan uppdateras automatiskt." },
+};
+const IMP: Record<string, string> = { critical: "#fecaca", serious: "#fee2e2", moderate: "#fef3c7", minor: "#e0e7ff" };
 export default function ScanPage() {
   const { id } = useParams<{ id: string }>();
   const sp = useSearchParams();
-  const paidParam = sp.get("paid") === "1";
+  const returned = sp.get("paid") === "1";
   const [rec, setRec] = useState<any>(null);
   const [err, setErr] = useState("");
   useEffect(() => {
-    let stop = false;
+    let stop = false, n = 0;
     const tick = async () => {
+      n++;
       try {
-        const r = await fetch(`/api/scan/${id}`);
+        const r = await fetch(`/api/scan/${id}`, { cache: "no-store" });
         const j = await r.json();
         if (!stop) setRec(j);
-        if (j.status === "done" || j.status === "error") return;
+        const finished = j.status === "done" || j.status === "error";
+        // Back from Stripe: keep polling until the webhook has recorded the payment (max ~2 min).
+        if (finished && (!returned || j.paid || n > 40)) return;
       } catch { if (!stop) setErr("network error"); }
       setTimeout(tick, 3000);
     };
     tick();
     return () => { stop = true; };
-  }, [id]);
+  }, [id, returned]);
+  const t = TX[(rec && rec.locale) || "en"] || TX.en;
   async function buy(plan: string) {
     const r = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ plan, scanId: id, locale: rec?.locale || "en" }) });
     const j = await r.json();
     if (j.url) location.href = j.url; else alert(j.error || "error");
   }
-  if (!rec) return <p>Loading...</p>;
+  if (!rec) return <p>...</p>;
   const done = rec.status === "done";
-  const paid = rec.paid || paidParam;
+  const paid = !!rec.paid;
+  const loc = rec.locale || "en";
+  const v: any[] = (rec.result && rec.result.violations) || [];
+  const buyBox = !paid && (
+    <div className="card">
+      <h2>{t.buyH}</h2>
+      <p>{t.lock}</p>
+      <p><button onClick={() => buy("report")}>{t.report}</button></p>
+      <p><button onClick={() => buy("monitor")}>{t.monitor}</button></p>
+    </div>
+  );
   return (
     <div>
-      <p><a href="/en">Home</a></p>
-      <h1>Scan {id}</h1>
-      <p>URL: {rec.url}</p>
-      <p>Status: {rec.status} {rec.finishedAt ? `(${rec.finishedAt})` : ""}</p>
+      <p><a href={`/${loc}`}>{t.home}</a></p>
+      <h1 style={{ overflowWrap: "anywhere", fontSize: "clamp(1.2rem, 5vw, 2rem)" }}>{rec.url}</h1>
+      <p>{t.status}: {rec.status} {rec.finishedAt ? `(${rec.finishedAt.slice(0, 16).replace("T", " ")} UTC)` : ""}</p>
+      {!done && rec.status !== "error" && <p>{t.pending}</p>}
       {err && <p style={{ color: "#b91c1c" }}>{err}</p>}
-      <p><em>{DISC}</em></p>
+      {returned && !paid && done && <p className="card"><strong>{t.confirming}</strong></p>}
+      {paid && <p className="card"><strong>{t.unlocked}</strong> <button onClick={() => window.print()}>{t.print}</button></p>}
+      <p><em>{t.disc}</em></p>
       {done && rec.result && (
         <div>
           <div className="card">
-            <h2>{rec.result.totalViolations} violations found ({rec.result.wcag}, {rec.result.tool})</h2>
-            <p>{Object.entries(rec.result.counts).map(([k, v]) => <span key={k} className="badge" style={{ background: k === "critical" || k === "serious" ? "#fee2e2" : k === "moderate" ? "#fef3c7" : "#e0e7ff", marginRight: 6 }}>{k}: {String(v)}</span>)}</p>
+            <h2>{rec.result.totalViolations} {t.found}</h2>
+            <p>{Object.entries(rec.result.counts).map(([k, n]) => <span key={k} className="badge" style={{ background: IMP[k] || "#e0e7ff", color: "#111", marginRight: 6, padding: "2px 8px", borderRadius: 4 }}>{k}: {String(n)}</span>)}</p>
           </div>
-          <table style={{ width: "100%", borderCollapse: "collapse" }}>
-            <thead><tr><th align="left">Rule</th><th align="left">Impact</th><th align="left">Description</th><th align="left">Elements</th></tr></thead>
-            <tbody>
-              {rec.result.violations.slice(0, paid ? undefined : 10).map((v: any) => (
-                <tr key={v.id} style={{ borderTop: "1px solid #e2e8f0" }}>
-                  <td><a href={v.helpUrl}>{v.id}</a></td><td>{v.impact}</td><td>{v.description}</td><td>{v.nodes}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          {!paid && <p>... {Math.max(0, rec.result.totalViolations - 10)} more in the full report</p>}
-        </div>
-      )}
-      {rec.status === "error" && <p style={{ color: "#b91c1c" }}>{rec.error}</p>}
-      {(done || rec.status === "error") && (
-        <div className="card">
-          {paid ? <p><strong>Payment received.</strong> Full report unlocked.</p> : (
-            <>
-              <h2>Get the full report or monitoring</h2>
-              <p><button onClick={() => buy("report")}>Full WCAG 2.2 report - 49 EUR</button></p>
-              <p><button onClick={() => buy("monitor")}>Weekly monitoring - 19 EUR / month</button></p>
-            </>
+          {rec.result.totalViolations === 0 && <p>{t.none}</p>}
+          {v.length > 0 && !paid && buyBox}
+          {v.length > 0 && (
+            <table style={{ width: "100%", borderCollapse: "collapse" }}>
+              <thead><tr><th align="left">{t.rule}</th><th align="left">{t.impact}</th><th align="left">{t.desc}</th><th align="left">{t.el}</th></tr></thead>
+              <tbody>
+                {v.map((x: any) => (
+                  <tr key={x.id} style={{ borderTop: "1px solid #e2e8f0", verticalAlign: "top" }}>
+                    <td><a href={x.helpUrl}>{x.id}</a></td><td>{x.impact}</td>
+                    <td>{x.description}
+                      {paid && Array.isArray(x.targets) && x.targets.length > 0 && (
+                        <details open><summary>{t.where}</summary>
+                          <ol>{x.targets.map((s: string, i: number) => (
+                            <li key={i} style={{ marginBottom: 6 }}><code>{s}</code>
+                              {x.html && x.html[i] ? <pre style={{ whiteSpace: "pre-wrap", fontSize: 12, background: "#f8fafc", padding: 4 }}>{x.html[i]}</pre> : null}
+                              {x.fixes && x.fixes[i] ? <div style={{ fontSize: 13 }}>{x.fixes[i]}</div> : null}
+                            </li>))}</ol>
+                        </details>)}
+                    </td>
+                    <td>{x.nodes}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           )}
         </div>
       )}
+      {rec.status === "error" && <p style={{ color: "#b91c1c" }}>{String(rec.error).split("\n")[0]}</p>}
+      {done && v.length > 5 && !paid && buyBox}
     </div>
   );
 }

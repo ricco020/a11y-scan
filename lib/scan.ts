@@ -44,7 +44,9 @@ async function runScan(id: string, url: string) {
     const violations = (raw.violations as any[]).map((v) => {
       counts[v.impact] = (counts[v.impact] || 0) + 1;
       return { id: v.id, impact: v.impact, description: v.description, helpUrl: v.helpUrl,
-        nodes: v.nodes.length, targets: v.nodes.slice(0, 5).map((n: any) => (n.target || []).join(" ")) };
+        nodes: v.nodes.length, targets: v.nodes.slice(0, 25).map((n: any) => (n.target || []).join(" ")),
+        fixes: v.nodes.slice(0, 25).map((n: any) => String(n.failureSummary || "").split("\n").slice(0, 3).join(" ").slice(0, 300)),
+        html: v.nodes.slice(0, 25).map((n: any) => String(n.html || "").slice(0, 200)) };
     });
     const result: ScanResult = {
       url, scannedAt: new Date().toISOString(), tool: "axe-core " + (raw as any).version || "axe-core",

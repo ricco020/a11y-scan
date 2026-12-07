@@ -8,5 +8,8 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
   if (!rec) return NextResponse.json({ error: "not found" }, { status: 404 });
   const orders = readJson<any[]>("orders.json", []);
   const paid = orders.some((o) => o.scanId === id && o.status === "paid");
-  return NextResponse.json({ ...rec, paid });
+  if (paid || !rec.result) return NextResponse.json({ ...rec, paid });
+  // Free tier: every rule, impact and element count; the element locations and fix hints are the paid report.
+  const violations = rec.result.violations.map((v: any) => ({ id: v.id, impact: v.impact, description: v.description, helpUrl: v.helpUrl, nodes: v.nodes }));
+  return NextResponse.json({ ...rec, paid, result: { ...rec.result, violations } });
 }
