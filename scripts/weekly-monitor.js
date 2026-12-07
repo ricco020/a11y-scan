@@ -3,7 +3,7 @@
 const fs = require("fs"); const path = require("path");
 const DATA = path.join(process.cwd(), "data");
 // 0.0.0.0:3119 is held by an unrelated older process; the app listens on ::1 via Caddy.
-const API = process.env.A11Y_API || "https://a11y.hostpilote.com";
+const API = process.env.A11Y_API || "https://siteaccesscheck.com";
 function readJson(n, f) { try { return JSON.parse(fs.readFileSync(path.join(DATA, n), "utf8")); } catch { return f; } }
 function writeJson(n, v) { const f = path.join(DATA, n); const t = f + ".tmp"; fs.writeFileSync(t, JSON.stringify(v)); fs.renameSync(t, f); }
 (async () => {

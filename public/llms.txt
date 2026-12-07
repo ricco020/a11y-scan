@@ -1,17 +1,17 @@
-# a11y scan (a11y.hostpilote.com)
+# a11y scan (siteaccesscheck.com)
 
 > Free automated WCAG 2.2 accessibility scan of any web page (axe-core in a real headless browser), then a full report or weekly monitoring. EAA / BFSG / ADA readiness.
 
 ## Free scan (no account)
-- [Free WCAG 2.2 scan](https://a11y.hostpilote.com/en): enter a URL, get the number of violations by severity (critical / serious / moderate / minor). No account needed.
+- [Free WCAG 2.2 scan](https://siteaccesscheck.com/en): enter a URL, get the number of violations by severity (critical / serious / moderate / minor). No account needed.
 
 ## Paid offers
 - Full report, 49 EUR one-time: every violation, its severity, the failing elements and how to fix them, delivered immediately after payment with the applicable law for your country.
 - Weekly monitoring, 19 EUR / month / site: a fresh scan every week with a dated history (EAA / BFSG / ADA evidence trail). Cancel anytime via Stripe.
 
 ## More
-- [Accessibility laws by country](https://a11y.hostpilote.com/en/laws): EAA, BFSG (Germany), ADA (US), and more.
-- [Legal notice, terms and privacy](https://a11y.hostpilote.com/en/legal).
+- [Accessibility laws by country](https://siteaccesscheck.com/en/laws): EAA, BFSG (Germany), ADA (US), and more.
+- [Legal notice, terms and privacy](https://siteaccesscheck.com/en/legal).
 - Locales: FR NL IT ES SV DE EN (top of each page).
 
 Disclaimer: the report is an automated technical report covering part of the WCAG 2.2 criteria; it is not legal advice and does not guarantee legal compliance.

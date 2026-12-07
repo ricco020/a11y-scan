@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /api
-Sitemap: https://a11y.hostpilote.com/sitemap.xml
+Sitemap: https://siteaccesscheck.com/sitemap.xml
