@@ -29,6 +29,26 @@ export async function POST(req: NextRequest) {
       const all = readJson<Record<string, ScanRecord>>("scans.json", {});
       if (all[s.metadata.scanId]) { all[s.metadata.scanId].paid = true; writeJson("scans.json", all); }
     }
+    if (s.metadata?.plan === "monitor" && s.metadata?.scanId) {
+      const all = readJson<Record<string, ScanRecord>>("scans.json", {});
+      const url = all[s.metadata.scanId]?.url;
+      if (url) {
+        const mons = readJson<any[]>("monitors.json", []);
+        if (!mons.some((m) => m.subscriptionId === s.subscription)) {
+          mons.push({ url, locale: all[s.metadata.scanId]?.locale || "en",
+            email: s.customer_details?.email || s.customer_email || "",
+            subscriptionId: s.subscription, active: true,
+            createdAt: new Date().toISOString(), lastScan: null, scanHistory: [] });
+          writeJson("monitors.json", mons);
+        }
+      }
+    }
+  }
+  if (ev.type === "customer.subscription.deleted") {
+    const sub = ev.data.object;
+    const mons = readJson<any[]>("monitors.json", []);
+    const i = mons.findIndex((m) => m.subscriptionId === sub.id);
+    if (i >= 0) { mons[i].active = false; writeJson("monitors.json", mons); }
   }
   return NextResponse.json({ received: true });
 }
