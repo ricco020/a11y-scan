@@ -30,15 +30,21 @@ async function runScan(id: string, url: string) {
     });
     const page = await browser.newPage();
     await page.setViewport({ width: 1440, height: 900 });
+    // une CSP stricte (sans unsafe-inline) bloque le script axe injecte : window.axe vide, scan perdu
+    await page.setBypassCSP(true);
     const resp = await page.goto(url, { waitUntil: "networkidle2", timeout: 45000 });
     const httpStatus = resp ? resp.status() : 0;
     const probe = await page.evaluate(() => ({ title: document.title || "",
-      els: document.querySelectorAll("*").length, links: document.querySelectorAll("a[href]").length }));
-    const blockedTitle = /just a moment|attention required|access denied|acc[eè]s (bloqu|refus)|captcha|are you a robot|maintenance|invalid url|request blocked|forbidden|pardon our interruption/i;
-    if (httpStatus >= 400 || blockedTitle.test(probe.title) || (probe.els < 80 && probe.links < 4)) {
+      els: document.querySelectorAll("*").length, links: document.querySelectorAll("a[href]").length,
+      // texte reel d une page minimale (titre + paragraphe) : example.com ou une page d accueil d une PME tient en 22 elements
+      content: Array.from(document.querySelectorAll("h1,h2,p,li")).map((e) => ((e as HTMLElement).innerText || "").trim()).join(" ").length }));
+    const blockedTitle = /just a moment|attention required|access denied|acc[eè]s (bloqu|refus)|captcha|are you a robot|maintenance|invalid url|request blocked|forbidden|pardon our interruption|checking your browser|verify(ing)? you are (a )?human|security check|access to this page has been denied|one moment, please/i;
+    if (httpStatus >= 400 || blockedTitle.test(probe.title) || (probe.els < 80 && probe.links < 4 && probe.content < 60)) {
       throw new Error(`Blocked: the site served a bot-protection or error page instead of its content (HTTP ${httpStatus}, title "${probe.title.slice(0, 60)}", ${probe.els} elements). No result was produced and nothing can be charged. Allow our scanner in your firewall or scan a page that is not behind bot protection.`);
     }
-    await page.addScriptTag({ content: axeSource() });
+    // axe-core est un module UMD : une page qui charge RequireJS (define.amd) le capte et window.axe reste vide
+    // ("Cannot read properties of undefined (reading 'run')" sur decathlon.fr, thomann.de le 07/12) : on masque define/module/exports
+    await page.addScriptTag({ content: "(function(define, module, exports){" + axeSource() + "\n}).call(window, undefined, undefined, undefined);" });
     const raw = await page.evaluate(async () => {
       const w = window as any;
       const base = { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] } };
