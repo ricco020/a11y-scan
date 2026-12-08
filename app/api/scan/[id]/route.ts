@@ -29,7 +29,13 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
       }
     } catch { /* The signed webhook remains the primary delivery mechanism. */ }
   }
-  if (paid || !rec.result) return NextResponse.json({ ...rec, paid });
+  let pack: { code: string; remaining: number } | undefined;
+  if (paid && /^cs_(live|test)_[a-zA-Z0-9]+$/.test(cs)) {
+    const credits = readJson<Record<string, any>>("credits.json", {});
+    const hit = Object.entries(credits).find(([, c]: [string, any]) => c.sessionId === cs);
+    if (hit) pack = { code: hit[0], remaining: hit[1].remaining };
+  }
+  if (paid || !rec.result) return NextResponse.json({ ...rec, paid, pack });
   // Free tier: every rule, impact and element count; the element locations and fix hints are the paid report.
   const violations = rec.result.violations.map((v: any) => ({ id: v.id, impact: v.impact, description: v.description, helpUrl: v.helpUrl, nodes: v.nodes }));
   return NextResponse.json({ ...rec, paid, result: { ...rec.result, violations } });

@@ -2,9 +2,10 @@ const API = "https://api.stripe.com/v1";
 export const PROJECT = "a11y-scan";
 export const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://a11y.vpnsmith.com";
 export function priceFor(plan: string): string | undefined {
+  if (plan === "pack") return process.env.STRIPE_PRICE_PACK;
   return plan === "monitor" ? process.env.STRIPE_PRICE_MONITOR : process.env.STRIPE_PRICE_REPORT;
 }
-const SUBMIT_TEXT: Record<string, { report: string; monitor: string }> = {
+const SUBMIT_TEXT: Record<string, { report: string; monitor: string; pack?: string }> = {
   en: { report: "Pay once, no subscription", monitor: "Start weekly monitoring, cancel anytime" },
   fr: { report: "Paiement unique, sans abonnement", monitor: "Lancer la surveillance hebdo, resilable a tout moment" },
   de: { report: "Einmalig zahlen, kein Abo", monitor: "Wocheliche Uberwachung starten, jederzeit kundbar" },
@@ -13,7 +14,7 @@ const SUBMIT_TEXT: Record<string, { report: string; monitor: string }> = {
   es: { report: "Pago unico, sin suscripcion", monitor: "Empezar vigilancia semanal, cancela cuando quieras" },
   sv: { report: "Engangsbetalning, inget abonnemang", monitor: "Starta veckoovervakning, sakt upp nar du vill" },
 };
-export async function createCheckout(plan: "report" | "monitor", scanId: string, locale: string) {
+export async function createCheckout(plan: "report" | "monitor" | "pack", scanId: string, locale: string) {
   const sk = process.env.STRIPE_SECRET_KEY; const price = priceFor(plan);
   if (!sk || !price) return null;
   const mode = plan === "monitor" ? "subscription" : "payment";
@@ -23,7 +24,7 @@ export async function createCheckout(plan: "report" | "monitor", scanId: string,
     "metadata[projet]": PROJECT, "metadata[plan]": plan, "metadata[scanId]": scanId,
     "billing_address_collection": "auto",
     "locale": loc,
-    "custom_text[submit][message]": (SUBMIT_TEXT[loc] || SUBMIT_TEXT.en)[plan],
+    "custom_text[submit][message]": (SUBMIT_TEXT[loc] || SUBMIT_TEXT.en)[plan === "pack" ? "report" : plan] as string,
   };
   const pmts = mode === "subscription"
     ? ["card", "link", "klarna"]

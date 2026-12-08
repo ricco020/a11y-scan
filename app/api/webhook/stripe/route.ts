@@ -31,6 +31,15 @@ export async function POST(req: NextRequest) {
       const all = readJson<Record<string, ScanRecord>>("scans.json", {});
       if (all[s.metadata.scanId]) { all[s.metadata.scanId].paid = true; writeJson("scans.json", all); }
     }
+    if (s.metadata?.plan === "pack" && s.amount_total === 14900) {
+      // Agency pack: the scan used at checkout is unlocked above, plus 4 credits for other scans.
+      const credits = readJson<Record<string, any>>("credits.json", {});
+      if (!Object.values(credits).some((c: any) => c.sessionId === s.id)) {
+        const code = "PACK-" + crypto.randomBytes(6).toString("hex").toUpperCase();
+        credits[code] = { sessionId: s.id, remaining: 4, used: [s.metadata?.scanId], email: s.customer_details?.email || "", createdAt: new Date().toISOString() };
+        writeJson("credits.json", credits);
+      }
+    }
     if (s.metadata?.plan === "monitor" && s.metadata?.scanId) {
       const all = readJson<Record<string, ScanRecord>>("scans.json", {});
       const url = all[s.metadata.scanId]?.url;
