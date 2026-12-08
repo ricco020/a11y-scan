@@ -7,7 +7,7 @@ const EXEC = process.env.CHROME_PATH || "/usr/bin/google-chrome";
 // One scan at a time on the VPS (RAM): a promise chain serializes them.
 let chain: Promise<void> = Promise.resolve();
 export function enqueueScan(rec: ScanRecord) {
-  chain = chain.then(() => runScan(rec.id, rec.url)).catch(() => {});
+  chain = chain.then(() => runScan(rec.id, rec.url, rec.locale)).catch(() => {});
 }
 export function validUrl(u: string): string | null {
   try {
@@ -17,7 +17,12 @@ export function validUrl(u: string): string | null {
     return x.toString();
   } catch { return null; }
 }
-async function runScan(id: string, url: string) {
+// descriptions et pistes de correction axe-core dans la langue du visiteur (fichiers livres avec axe-core : de fr nl it es sv)
+function axeLocale(locale?: string): any | null {
+  if (!locale || locale === "en" || !/^(de|fr|nl|it|es|sv)$/.test(locale)) return null;
+  try { return JSON.parse(fs.readFileSync(require("path").join(process.cwd(), "node_modules/axe-core/locales/" + locale + ".json"), "utf8")); } catch { return null; }
+}
+async function runScan(id: string, url: string, locale?: string) {
   const rec = readJson<Record<string, ScanRecord>>("scans.json", {})[id];
   if (!rec) return;
   const all = readJson<Record<string, ScanRecord>>("scans.json", {});
@@ -45,14 +50,16 @@ async function runScan(id: string, url: string) {
     // axe-core est un module UMD : une page qui charge RequireJS (define.amd) le capte et window.axe reste vide
     // ("Cannot read properties of undefined (reading 'run')" sur decathlon.fr, thomann.de le 07/12) : on masque define/module/exports
     await page.addScriptTag({ content: "(function(define, module, exports){" + axeSource() + "\n}).call(window, undefined, undefined, undefined);" });
-    const raw = await page.evaluate(async () => {
+    const loc = axeLocale(locale);
+    const raw = await page.evaluate(async (loc: any) => {
       const w = window as any;
+      if (loc) { try { w.axe.configure({ locale: loc }); } catch {} }
       const base = { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] } };
       try {
         const with22 = { runOnly: { type: "tag", values: [...base.runOnly.values, "wcag22aa"] } };
         return await w.axe.run(document, with22);
       } catch { return await w.axe.run(document, base); }
-    });
+    }, loc);
     const counts: Record<string, number> = {};
     const violations = (raw.violations as any[]).map((v) => {
       counts[v.impact] = (counts[v.impact] || 0) + 1;
