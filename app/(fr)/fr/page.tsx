@@ -29,7 +29,7 @@ export default function FR() {
       <div className="card"><h2>{t.p1h}</h2><p>{t.p1}</p></div>
       <div className="card"><h2>{t.p2h}</h2><p>{t.p2}</p></div>
       <div className="card"><h2>{t.p3h}</h2><p>{t.p3}</p></div>
-      <p><a href="/fr/laws">{t.laws}</a> | <a href="/fr/legal">{t.legal}</a></p>
+      <p><a href="/fr/generateur-declaration-accessibilite">Générateur de déclaration d'accessibilité gratuit</a> | <a href="/fr/laws">{t.laws}</a> | <a href="/fr/legal">{t.legal}</a></p>
     </div>
   );
 }

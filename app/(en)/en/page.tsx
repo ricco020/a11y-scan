@@ -30,7 +30,7 @@ export default function En() {
       <div className="card"><h2>{t.p2h}</h2><p>{t.p2}</p></div>
       <div className="card"><h2>{t.p3h}</h2><p>{t.p3}</p></div>
       <div className="card"><h2>For AI agents (MCP)</h2><p>Remote MCP server at <code>https://siteaccesscheck.com/mcp</code> (Streamable HTTP, same free quota as this page). Claude Code: <code>claude mcp add --transport http a11y https://siteaccesscheck.com/mcp</code>. Tool definitions and endpoint health: <a href="https://glama.ai/mcp/connectors/com.siteaccesscheck/a11y-scan">Glama MCP connector listing</a>.</p></div>
-      <p><a href="/en/laws">{t.laws}</a> | <a href="/en/legal">{t.legal}</a></p>
+      <p><a href="/en/accessibility-statement-generator">Free accessibility statement generator</a> | <a href="/en/laws">{t.laws}</a> | <a href="/en/legal">{t.legal}</a></p>
     </div>
   );
 }

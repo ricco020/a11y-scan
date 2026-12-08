@@ -82,6 +82,7 @@ export default function ScanPage() {
             <p>{Object.entries(rec.result.counts).map(([k, n]) => <span key={k} className="badge" style={{ background: IMP[k] || "#e0e7ff", color: "#111", marginRight: 6, padding: "2px 8px", borderRadius: 4 }}>{sev(loc, k)}: {String(n)}</span>)}</p>
           </div>
           {rec.result.totalViolations === 0 && <p>{t.none}</p>}
+          <p>{loc === "fr" ? <a href={`/fr/generateur-declaration-accessibilite?scan=${id}`}>Générer la déclaration d'accessibilité de cette page à partir de ce scan (gratuit)</a> : <a href={`/en/accessibility-statement-generator?scan=${id}`}>Generate the accessibility statement for this page from this scan (free)</a>}</p>
           {v.length > 0 && !paid && buyBox}
           {v.length > 0 && (
             <table style={{ width: "100%", borderCollapse: "collapse" }}>
