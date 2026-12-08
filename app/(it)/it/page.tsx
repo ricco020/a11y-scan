@@ -29,7 +29,7 @@ export default function IT() {
       <div className="card"><h2>{t.p1h}</h2><p>{t.p1}</p></div>
       <div className="card"><h2>{t.p2h}</h2><p>{t.p2}</p></div>
       <div className="card"><h2>{t.p3h}</h2><p>{t.p3}</p></div>
-      <p><a href="/it/laws">{t.laws}</a> | <a href="/it/legal">{t.legal}</a></p>
+      <p><a href="/it/generatore-dichiarazione-accessibilita">Generatore di dichiarazione di accessibilità (gratuito)</a> | <a href="/it/laws">{t.laws}</a> | <a href="/it/legal">{t.legal}</a></p>
     </div>
   );
 }

@@ -29,7 +29,7 @@ export default function ES() {
       <div className="card"><h2>{t.p1h}</h2><p>{t.p1}</p></div>
       <div className="card"><h2>{t.p2h}</h2><p>{t.p2}</p></div>
       <div className="card"><h2>{t.p3h}</h2><p>{t.p3}</p></div>
-      <p><a href="/es/laws">{t.laws}</a> | <a href="/es/legal">{t.legal}</a></p>
+      <p><a href="/es/generador-declaracion-accesibilidad">Generador de declaración de accesibilidad (gratis)</a> | <a href="/es/laws">{t.laws}</a> | <a href="/es/legal">{t.legal}</a></p>
     </div>
   );
 }

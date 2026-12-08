@@ -29,7 +29,7 @@ export default function NL() {
       <div className="card"><h2>{t.p1h}</h2><p>{t.p1}</p></div>
       <div className="card"><h2>{t.p2h}</h2><p>{t.p2}</p></div>
       <div className="card"><h2>{t.p3h}</h2><p>{t.p3}</p></div>
-      <p><a href="/nl/laws">{t.laws}</a> | <a href="/nl/legal">{t.legal}</a></p>
+      <p><a href="/nl/toegankelijkheidsverklaring-generator">Toegankelijkheidsverklaring generator (gratis)</a> | <a href="/nl/laws">{t.laws}</a> | <a href="/nl/legal">{t.legal}</a></p>
     </div>
   );
 }
