@@ -11,6 +11,15 @@ const TX: Record<string, T> = {
   nl: { home: "Home", status: "Status", disc: "Geautomatiseerd technisch rapport. Dekt een deel van de WCAG 2.2-criteria. Geen juridisch advies.", found: "regels geschonden", rule: "Regel", impact: "Ernst", desc: "Beschrijving", el: "Elementen", where: "Waar en hoe herstellen", lock: "Gratis scan: elke geschonden regel en hoeveel elementen geraakt zijn. Het volledige rapport voegt de exacte plek van elk element toe (CSS-selector, HTML-fragment) en de oplossing, klaar voor uw ontwikkelaar.", buyH: "Volledig rapport of monitoring", report: "Volledig WCAG 2.2-rapport: 49 EUR (eenmalig)", monitor: "Wekelijkse monitoring: 19 EUR / maand", confirming: "Betaling ontvangen door Stripe, rapport wordt ontgrendeld (enkele seconden)...", unlocked: "Betaling bevestigd. Volledig rapport ontgrendeld.", none: "Geen automatisch detecteerbare overtreding op deze pagina. Automatische tools vinden slechts een deel van de problemen: handmatige controle blijft aangeraden.", print: "Afdrukken / opslaan als PDF", pending: "Scan bezig, deze pagina ververst automatisch." },
   sv: { home: "Hem", status: "Status", disc: "Automatiserad teknisk rapport. Täcker en del av WCAG 2.2-kriterierna. Ingen juridisk rådgivning.", found: "regler bryts", rule: "Regel", impact: "Allvar", desc: "Beskrivning", el: "Element", where: "Var och hur du åtgärdar", lock: "Gratis skanning: varje regel som bryts och hur många element som berörs. Den fullständiga rapporten lägger till exakt plats för varje element (CSS-selektor, HTML-utdrag) och åtgärden, redo för din utvecklare.", buyH: "Få hela rapporten eller bevakning", report: "Fullständig WCAG 2.2-rapport: 49 EUR (engångsbelopp)", monitor: "Veckovis bevakning: 19 EUR / månad", confirming: "Betalning mottagen av Stripe, rapporten låses upp (några sekunder)...", unlocked: "Betalning bekräftad. Hela rapporten upplåst.", none: "Inga automatiskt upptäckbara överträdelser på sidan. Automatiska verktyg hittar bara en del av problemen: manuell kontroll rekommenderas.", print: "Skriv ut / spara som PDF", pending: "Skanning pågår, sidan uppdateras automatiskt." },
 };
+const SEV: Record<string, Record<string, string>> = {
+  fr: { critical: "critique", serious: "grave", moderate: "modéré", minor: "mineur" },
+  de: { critical: "kritisch", serious: "schwer", moderate: "mittel", minor: "gering" },
+  es: { critical: "crítico", serious: "grave", moderate: "moderado", minor: "menor" },
+  it: { critical: "critico", serious: "grave", moderate: "moderato", minor: "minore" },
+  nl: { critical: "kritiek", serious: "ernstig", moderate: "matig", minor: "klein" },
+  sv: { critical: "kritisk", serious: "allvarlig", moderate: "måttlig", minor: "mindre" },
+};
+const sev = (loc: string, k: string) => (SEV[loc] && SEV[loc][k]) || k;
 const IMP: Record<string, string> = { critical: "#fecaca", serious: "#fee2e2", moderate: "#fef3c7", minor: "#e0e7ff" };
 export default function ScanPage() {
   const { id } = useParams<{ id: string }>();
@@ -50,12 +59,14 @@ export default function ScanPage() {
     <div className="card">
       <h2>{t.buyH}</h2>
       <p>{t.lock}</p>
-      <p><button onClick={() => buy("report")}>{t.report}</button></p>
-      <p><button onClick={() => buy("monitor")}>{t.monitor}</button></p>
+      <div className="buy-actions">
+        <button className="btn" onClick={() => buy("report")}>{t.report}</button>
+        <button className="btn ghost" onClick={() => buy("monitor")}>{t.monitor}</button>
+      </div>
     </div>
   );
   return (
-    <div>
+    <div className="wrap" style={{ paddingTop: 24, paddingBottom: 48 }}>
       <p><a href={`/${loc}`}>{t.home}</a></p>
       <h1 style={{ overflowWrap: "anywhere", fontSize: "clamp(1.2rem, 5vw, 2rem)" }}>{rec.url}</h1>
       <p>{t.status}: {rec.status} {rec.finishedAt ? `(${rec.finishedAt.slice(0, 16).replace("T", " ")} UTC)` : ""}</p>
@@ -68,7 +79,7 @@ export default function ScanPage() {
         <div>
           <div className="card">
             <h2>{rec.result.totalViolations} {t.found}</h2>
-            <p>{Object.entries(rec.result.counts).map(([k, n]) => <span key={k} className="badge" style={{ background: IMP[k] || "#e0e7ff", color: "#111", marginRight: 6, padding: "2px 8px", borderRadius: 4 }}>{k}: {String(n)}</span>)}</p>
+            <p>{Object.entries(rec.result.counts).map(([k, n]) => <span key={k} className="badge" style={{ background: IMP[k] || "#e0e7ff", color: "#111", marginRight: 6, padding: "2px 8px", borderRadius: 4 }}>{sev(loc, k)}: {String(n)}</span>)}</p>
           </div>
           {rec.result.totalViolations === 0 && <p>{t.none}</p>}
           {v.length > 0 && !paid && buyBox}
@@ -78,7 +89,7 @@ export default function ScanPage() {
               <tbody>
                 {v.map((x: any) => (
                   <tr key={x.id} style={{ borderTop: "1px solid #e2e8f0", verticalAlign: "top" }}>
-                    <td><a href={x.helpUrl}>{x.id}</a></td><td>{x.impact}</td>
+                    <td><a href={x.helpUrl}>{x.id}</a></td><td>{sev(loc, x.impact)}</td>
                     <td>{x.description}
                       {paid && Array.isArray(x.targets) && x.targets.length > 0 && (
                         <details open><summary>{t.where}</summary>
