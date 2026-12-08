@@ -25,6 +25,7 @@ export default function ScanPage() {
   const { id } = useParams<{ id: string }>();
   const sp = useSearchParams();
   const returned = sp.get("paid") === "1";
+  const sessionId = returned ? sp.get("cs") || "" : "";
   const [rec, setRec] = useState<any>(null);
   const [err, setErr] = useState("");
   useEffect(() => {
@@ -32,7 +33,7 @@ export default function ScanPage() {
     const tick = async () => {
       n++;
       try {
-        const r = await fetch(`/api/scan/${id}`, { cache: "no-store" });
+        const r = await fetch(`/api/scan/${id}${sessionId ? `?cs=${encodeURIComponent(sessionId)}` : ""}`, { cache: "no-store" });
         const j = await r.json();
         if (!stop) setRec(j);
         const finished = j.status === "done" || j.status === "error";
@@ -43,7 +44,7 @@ export default function ScanPage() {
     };
     tick();
     return () => { stop = true; };
-  }, [id, returned]);
+  }, [id, returned, sessionId]);
   const t = TX[(rec && rec.locale) || "en"] || TX.en;
   async function buy(plan: string) {
     const r = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ plan, scanId: id, locale: rec?.locale || "en" }) });
