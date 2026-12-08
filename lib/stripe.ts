@@ -31,7 +31,7 @@ export async function createCheckout(plan: "report" | "monitor" | "pack", scanId
     : ["card", "link", "klarna", "bancontact", "eps", "ideal", "p24", "mobilepay"];
   pmts.forEach((p, i) => { params[`payment_method_types[${i}]`] = p; });
   params["success_url"] = `${SITE}/scan/${scanId}?paid=1&cs={CHECKOUT_SESSION_ID}`;
-  params["cancel_url"] = `${SITE}/${locale || "en"}`;
+  params["cancel_url"] = `${SITE}/scan/${encodeURIComponent(scanId)}`;
   if (mode === "subscription") params["subscription_data[metadata][projet]"] = PROJECT;
   const body = new URLSearchParams(params).toString();
   const r = await fetch(API + "/checkout/sessions", {
