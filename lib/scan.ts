@@ -37,7 +37,10 @@ async function runScan(id: string, url: string, locale?: string) {
     await page.setViewport({ width: 1440, height: 900 });
     // une CSP stricte (sans unsafe-inline) bloque le script axe injecte : window.axe vide, scan perdu
     await page.setBypassCSP(true);
-    const resp = await page.goto(url, { waitUntil: "networkidle2", timeout: 45000 });
+    // networkidle2 n est jamais atteint sur les sites a connexions persistantes (chat, analytics en continu) :
+    // eskimoz.fr et zalando.de tombaient en "Navigation timeout of 45000 ms" (08/12). On attend domcontentloaded (load pend aussi sur eskimoz.fr) puis un repos reseau borne.
+    const resp = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
+    await page.waitForNetworkIdle({ idleTime: 800, timeout: 12000 }).catch(() => {});
     const httpStatus = resp ? resp.status() : 0;
     const probe = await page.evaluate(() => ({ title: document.title || "",
       els: document.querySelectorAll("*").length, links: document.querySelectorAll("a[href]").length,
