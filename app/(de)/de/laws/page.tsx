@@ -8,9 +8,9 @@ const rows: [string, string][] = [
   ["Deutschland", "BFSG (Barrierefreiheitsstaerkungsgesetz), in Kraft seit 28.06.2025; Privatunternehmen koennen Abmahnungen nach UWG erhalten."],
   ["Frankreich", "Gesetz 2005-102 und RGAA fuer oeffentliche Seiten; privater Online-Handel seit 28.06.2025 im EAA-Anwendungsbereich."],
   ["Spanien", "EAA-Umsetzung; veroefentlichte Bussgelder bis 1.000.000 EUR bei barrierefreien digitalen Diensten."],
-  ["Italien", "EAA-Umsetzung; Stanca Act fuer den oeffentlichen Sektor."],
-  ["Niederlande", "EAA-Durchsetzung ab Mitte 2026 erwartet."],
-  ["Schweden", "EAA; Inspektionen des E-Commerce fuer 2026 angekuendigt."],
+  ["Italien", "EAA-Umsetzung: Gesetzesvertretendes Dekret Nr. 82 vom 27.05.2022 (D.Lgs. 82/2022, normattiva.it); Stanca Act fuer den oeffentlichen Sektor."],
+  ["Niederlande", "EAA-Umsetzung: Implementatiewet toegankelijkheidsvoorschriften producten en diensten (BWBR0049571, wetten.overheid.nl), in Kraft seit 28.06.2025, plus Branchenverordnungen (Banken, E-Books, elektronische Kommunikation, Personenverkehr)."],
+  ["Schweden", "EAA-Umsetzung; Anforderungen gelten seit 28.06.2025."],
   ["UK", "Equality Act 2010 - Diskriminierungsverbot; steigende Klagen gegen Haendler."],
   ["USA", "ADA Title III: 3.117 Bundesverfahren wegen Web-Barrierefreiheit 2025 (+27%), 69 % gegen E-Commerce."],
 ];
