@@ -1,28 +1,29 @@
-// Weekly monitoring cron: re-scan every active monitor not scanned in the last 6 days.
-// The scans go through the app's own queue (POST /api/scan), so they serialize with user scans.
-const fs = require("fs"); const path = require("path");
-const DATA = path.join(process.cwd(), "data");
-// 0.0.0.0:3119 is held by an unrelated older process; the app listens on ::1 via Caddy.
-const API = process.env.A11Y_API || "https://siteaccesscheck.com";
-function readJson(n, f) { try { return JSON.parse(fs.readFileSync(path.join(DATA, n), "utf8")); } catch { return f; } }
-function writeJson(n, v) { const f = path.join(DATA, n); const t = f + ".tmp"; fs.writeFileSync(t, JSON.stringify(v)); fs.renameSync(t, f); }
+// Private monitoring scans are created only by the authenticated internal endpoint.
+const fs = require('fs'); const path = require('path');
+const DATA = path.join(process.cwd(), 'data');
+const API = process.env.A11Y_API || 'https://siteaccesscheck.com';
+function readJson(n, fallback) { try { return JSON.parse(fs.readFileSync(path.join(DATA, n), 'utf8')); } catch { return fallback; } }
+function writeJson(n, v) { const f = path.join(DATA, n); const t = f + '.tmp'; fs.writeFileSync(t, JSON.stringify(v)); fs.renameSync(t, f); }
 (async () => {
-  const mons = readJson("monitors.json", []);
+  const secret = fs.readFileSync('/srv/secours/a11y-monitor.secret', 'utf8').trim();
   const limit = Date.now() - 6 * 24 * 3600 * 1000;
+  const candidates = readJson('monitors.json', []).filter(m => m.active && (!m.lastScan || Date.parse(m.lastScan) <= limit));
   let n = 0;
-  for (const m of mons) {
-    if (!m.active) continue;
-    if (m.lastScan && Date.parse(m.lastScan) > limit) continue;
+  for (const candidate of candidates) {
     try {
-      const r = await fetch(API + "/api/scan", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: m.url, locale: m.locale || "en" }) });
-      const j = await r.json();
-      if (j.id) {
-        m.lastScan = new Date().toISOString();
-        m.scanHistory = (m.scanHistory || []).concat([{ at: m.lastScan, scanId: j.id }]).slice(-52);
-        n++;
-      }
-    } catch (e) { console.error("scan fail", m.url, e.message); }
+      const r = await fetch(API + '/api/monitor-scan', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-monitor-secret': secret }, body: JSON.stringify({ subscriptionId: candidate.subscriptionId }), signal: AbortSignal.timeout(15000) });
+      if (!r.ok) { console.error('monitor scan HTTP', r.status); continue; }
+      const result = await r.json();
+      if (!result.id) continue;
+      // Reload after network IO so a cancellation or another new customer is not overwritten.
+      const latest = readJson('monitors.json', []);
+      const monitor = latest.find(m => m.subscriptionId === candidate.subscriptionId);
+      if (!monitor) continue;
+      const at = new Date().toISOString();
+      monitor.lastScan = at;
+      monitor.scanHistory = (monitor.scanHistory || []).concat([{ at, scanId: result.id }]).slice(-52);
+      writeJson('monitors.json', latest); n++;
+    } catch (e) { console.error('monitor scan failed', e.message); }
   }
-  writeJson("monitors.json", mons);
-  console.log(new Date().toISOString(), "weekly-monitor:", n, "rescans");
-})();
+  console.log(new Date().toISOString(), 'weekly-monitor:', n, 'rescans');
+})().catch(e => { console.error('weekly-monitor failed', e.message); process.exitCode = 1; });

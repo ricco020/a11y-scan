@@ -20,5 +20,5 @@ export type ScanResult = {
 };
 export type ScanRecord = {
   id: string; url: string; locale: string; status: "queued" | "running" | "done" | "error";
-  createdAt: string; finishedAt?: string; error?: string; result?: ScanResult; paid?: boolean;
+  createdAt: string; finishedAt?: string; error?: string; result?: ScanResult; paid?: boolean; privateMonitor?: string;
 };

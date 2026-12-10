@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { readJson, writeJson, ScanRecord } from "../../lib/store";
 import { enqueueScan, validUrl } from "../../lib/scan";
 import { SITE } from "../../lib/stripe";
+import { isPrivateMonitorScan } from "../../lib/monitor-private";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
@@ -55,7 +56,7 @@ export async function POST(req: NextRequest) {
     const args = params.arguments || {};
     if (params.name === "get_scan_result") {
       const rec = readJson<Record<string, ScanRecord>>("scans.json", {})[String(args.id || "")];
-      return rec ? text(summary(rec)) : text({ error: "not found" }, true);
+      return rec && !isPrivateMonitorScan(rec.id, rec.privateMonitor) ? text(summary(rec)) : text({ error: "not found" }, true);
     }
     if (params.name !== "scan_accessibility") return NextResponse.json({ jsonrpc: "2.0", id, error: { code: -32602, message: "Unknown tool" } }, { headers: H });
     const url = validUrl(String(args.url || ""));

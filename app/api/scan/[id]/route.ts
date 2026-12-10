@@ -2,12 +2,13 @@ import { NextRequest, NextResponse } from "next/server";
 import { readJson, writeJson, appendLine, ScanRecord } from "../../../../lib/store";
 import { isPaidCheckout } from "../../../../lib/recover-report";
 import crypto from "crypto";
+import { isPrivateMonitorScan } from "../../../../lib/monitor-private";
 export const runtime = "nodejs";
 export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const all = readJson<Record<string, ScanRecord>>("scans.json", {});
   const rec = all[id];
-  if (!rec) return NextResponse.json({ error: "not found" }, { status: 404 });
+  if (!rec || isPrivateMonitorScan(id, rec.privateMonitor)) return NextResponse.json({ error: "not found" }, { status: 404, headers: { "Cache-Control": "no-store" } });
   const orders = readJson<any[]>("orders.json", []);
   let paid = orders.some((o) => o.scanId === id && o.status === "paid");
   const cs = req.nextUrl.searchParams.get("cs") || "";

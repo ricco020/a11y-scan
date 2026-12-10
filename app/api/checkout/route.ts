@@ -1,3 +1,4 @@
+import { isPrivateMonitorScan } from "../../../lib/monitor-private";
 import { NextRequest, NextResponse } from "next/server";
 import { createCheckout } from "../../../lib/stripe";
 import { readJson, ScanRecord } from "../../../lib/store";
@@ -23,7 +24,7 @@ export async function POST(req: NextRequest) {
   const locale = String(body.locale || "en").slice(0, 2);
   if (!scanId) return NextResponse.json({ error: "scanId required" }, { status: 400 });
   const scan = readJson<Record<string, ScanRecord>>("scans.json", {})[scanId];
-  if (!scan || scan.status !== "done" || !scan.result) {
+  if (!scan || isPrivateMonitorScan(scanId, scan.privateMonitor) || scan.status !== "done" || !scan.result) {
     return NextResponse.json({ error: "Scan not finished or unavailable" }, { status: 409 });
   }
   const url = await createCheckout(plan, scanId, locale);
