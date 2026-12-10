@@ -5,6 +5,20 @@ export const runtime = "nodejs";
 export async function POST(req: NextRequest) {
   let body: any; try { body = await req.json(); } catch { return NextResponse.json({ error: "bad json" }, { status: 400 }); }
   const plan = body.plan === "monitor" ? "monitor" : body.plan === "pack" ? "pack" : "report";
+  // Do not sell monitoring until customers can privately recover their history
+  // and manage their subscription without operator intervention.
+  if (plan === "monitor") {
+    const messages: Record<string, string> = {
+      fr: "La surveillance est temporairement indisponible. Aucun paiement ne sera demandé.",
+      de: "Die Überwachung ist vorübergehend nicht verfügbar. Es wird keine Zahlung verlangt.",
+      es: "La supervisión no está disponible temporalmente. No se solicitará ningún pago.",
+      it: "Il monitoraggio è temporaneamente non disponibile. Non verrà richiesto alcun pagamento.",
+      nl: "Monitoring is tijdelijk niet beschikbaar. Er wordt geen betaling gevraagd.",
+      sv: "Bevakning är tillfälligt inte tillgänglig. Ingen betalning kommer att begäras.",
+      en: "Monitoring is temporarily unavailable. No payment will be requested.",
+    };
+    return NextResponse.json({ error: messages[String(body.locale || "en").slice(0, 2)] || messages.en }, { status: 503, headers: { "Cache-Control": "no-store" } });
+  }
   const scanId = String(body.scanId || "").slice(0, 20);
   const locale = String(body.locale || "en").slice(0, 2);
   if (!scanId) return NextResponse.json({ error: "scanId required" }, { status: 400 });
