@@ -3,6 +3,7 @@ import { spawn } from 'node:child_process';
 import path from 'node:path';
 import { openAuth } from '../../../../lib/account-otp.cjs';
 import { requestIp, validAccountRequest, validEmail } from '../../../../lib/account-request';
+import { readJson } from '../../../../lib/store';
 export const runtime = 'nodejs';
 function sendCode(email: string, code: string): Promise<boolean> {
   return new Promise(resolve => {
@@ -22,6 +23,9 @@ export async function POST(req: NextRequest) {
   let body: { email?: unknown }; try { body = await req.json(); } catch { return NextResponse.json({ error: 'bad request' }, { status: 400, headers }); }
   if (!ip || !validEmail(body.email)) return NextResponse.json({ error: 'bad request' }, { status: 400, headers });
   const email = body.email.toLowerCase();
+  // Same answer for unknown addresses: no mail sent to non-subscribers, no account enumeration.
+  const known = readJson<Array<{ email?: string; customerId?: string }>>('monitors.json', []).some(m => typeof m.email === 'string' && m.email.toLowerCase() === email && /^cus_[A-Za-z0-9]+$/.test(m.customerId || ''));
+  if (!known) return NextResponse.json({ ok: true }, { headers });
   let code: string | null;
   try { const db = openAuth(path.join(process.cwd(), 'data')); try { code = db.issue(email, ip); } finally { db.close(); } }
   catch { return NextResponse.json({ error: 'unavailable' }, { status: 503, headers }); }
