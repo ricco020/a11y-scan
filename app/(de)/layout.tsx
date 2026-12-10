@@ -6,5 +6,5 @@ export const metadata: Metadata = {
   description: "Free automated WCAG 2.2 accessibility scan of any web page, then full report or weekly monitoring. EAA / BFSG / ADA readiness.",
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (<html lang="de"><body><main>{children}</main></body></html>);
+  return (<html lang="de"><body><nav style={{textAlign:"right",padding:"8px 16px"}}><a href="/account">Anmelden</a></nav><main>{children}</main></body></html>);
 }
