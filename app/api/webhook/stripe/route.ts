@@ -48,6 +48,7 @@ export async function POST(req: NextRequest) {
         if (!mons.some((m) => m.subscriptionId === s.subscription)) {
           mons.push({ url, locale: all[s.metadata.scanId]?.locale || "en",
             email: s.customer_details?.email || s.customer_email || "",
+            customerId: typeof s.customer === "string" && /^cus_[A-Za-z0-9]+$/.test(s.customer) ? s.customer : undefined,
             subscriptionId: s.subscription, active: true,
             createdAt: new Date().toISOString(), lastScan: null, scanHistory: [] });
           writeJson("monitors.json", mons);
