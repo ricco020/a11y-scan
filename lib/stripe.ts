@@ -30,7 +30,8 @@ export async function createCheckout(plan: "report" | "monitor" | "pack", scanId
     ? ["card", "link", "klarna"]
     : ["card", "link", "klarna", "bancontact", "eps", "ideal", "p24", "mobilepay"];
   pmts.forEach((p, i) => { params[`payment_method_types[${i}]`] = p; });
-  params["success_url"] = `${SITE}/scan/${scanId}?paid=1&cs={CHECKOUT_SESSION_ID}`;
+  // Monitoring customers land on their private account, where weekly scans and cancellation live.
+  params["success_url"] = mode === "subscription" ? `${SITE}/account` : `${SITE}/scan/${scanId}?paid=1&cs={CHECKOUT_SESSION_ID}`;
   params["cancel_url"] = `${SITE}/scan/${encodeURIComponent(scanId)}`;
   if (mode === "subscription") params["subscription_data[metadata][projet]"] = PROJECT;
   const body = new URLSearchParams(params).toString();

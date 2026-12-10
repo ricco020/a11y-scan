@@ -6,9 +6,8 @@ export const runtime = "nodejs";
 export async function POST(req: NextRequest) {
   let body: any; try { body = await req.json(); } catch { return NextResponse.json({ error: "bad json" }, { status: 400 }); }
   const plan = body.plan === "monitor" ? "monitor" : body.plan === "pack" ? "pack" : "report";
-  // Do not sell monitoring until customers can privately recover their history
-  // and manage their subscription without operator intervention.
-  if (plan === "monitor") {
+  // Monitoring is sold only when private history and self-service cancellation are enabled (switch in the service env).
+  if (plan === "monitor" && process.env.MONITOR_CHECKOUT_ENABLED !== "1") {
     const messages: Record<string, string> = {
       fr: "La surveillance est temporairement indisponible. Aucun paiement ne sera demandé.",
       de: "Die Überwachung ist vorübergehend nicht verfügbar. Es wird keine Zahlung verlangt.",
