@@ -29,6 +29,7 @@ try:
         try:
             ip = socket.getaddrinfo(host, 25, socket.AF_INET)[0][4][0]
             with smtplib.SMTP(ip, 25, timeout=8) as smtp:
+                smtp._host = host  # verify TLS certificate against the MX name, not its IPv4 address
                 smtp.ehlo('vmi3693635.contaboserver.net')
                 if not smtp.has_extn('starttls'):
                     continue
