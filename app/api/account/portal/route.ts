@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
   try {
     const response = await fetch('https://api.stripe.com/v1/billing_portal/sessions', {
       method: 'POST', headers: { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}`, 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({ customer, configuration: PORTAL_CONFIG, return_url: `${origin}/` }), cache: 'no-store', signal: AbortSignal.timeout(8000),
+      body: new URLSearchParams({ customer, configuration: PORTAL_CONFIG, return_url: `${origin}/account` }), cache: 'no-store', signal: AbortSignal.timeout(8000),
     });
     const data = await response.json();
     const url = new URL(data.url);
