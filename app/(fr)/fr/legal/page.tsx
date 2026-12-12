@@ -12,7 +12,7 @@ export default function LegalFR() {
       </div>
       <div className="card">
         <h2>Terms of sale</h2>
-        <p>Le scan gratuit est fourni tel quel. Le rapport complet (49 EUR, paiement unique) et la surveillance hebdomadaire (19 EUR/mois/site, resiliable a tout moment) sont vendus via Stripe Checkout. Prix TTC la ou applicable. Le rapport est un rapport technique automatise couvrant une partie des criteres WCAG 2.2 ; il n'est pas un avis juridique et ne garantit pas la conformite legale de votre site.</p>
+        <p>Le scan gratuit est fourni tel quel. Le rapport complet (49 EUR, paiement unique) et la surveillance hebdomadaire (19 EUR/mois/site, resiliable a tout moment) sont vendus via Stripe Checkout. TVA non applicable, art. 293 B du CGI : le prix affiche est le prix paye. Une facture PDF est emise par Stripe apres paiement. Le rapport est un rapport technique automatise couvrant une partie des criteres WCAG 2.2 ; il n'est pas un avis juridique et ne garantit pas la conformite legale de votre site.</p>
       </div>
       <div className="card">
         <h2>Privacy</h2>

@@ -12,7 +12,7 @@ export default function LegalES() {
       </div>
       <div className="card">
         <h2>Terms of sale</h2>
-        <p>El escaneo gratuito se ofrece tal cual. El informe completo (49 EUR, pago unico) y la monitorizacion semanal (19 EUR/mes/sitio, cancelable en cualquier momento) se venden a traves de Stripe Checkout. Precios con IVA donde corresponda. El informe es un informe tecnico automatizado que cubre parte de los criterios WCAG 2.2; no es asesoramiento legal y no garantiza el cumplimiento legal de tu sitio.</p>
+        <p>El escaneo gratuito se ofrece tal cual. El informe completo (49 EUR, pago unico) y la monitorizacion semanal (19 EUR/mes/sitio, cancelable en cualquier momento) se venden a traves de Stripe Checkout. IVA no aplicable, art. 293 B del Código General de Impuestos francés (microempresa): el precio mostrado es el precio final. Stripe emite una factura PDF tras el pago. El informe es un informe tecnico automatizado que cubre parte de los criterios WCAG 2.2; no es asesoramiento legal y no garantiza el cumplimiento legal de tu sitio.</p>
       </div>
       <div className="card">
         <h2>Privacy</h2>

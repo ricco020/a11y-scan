@@ -12,7 +12,7 @@ export default function LegalIT() {
       </div>
       <div className="card">
         <h2>Terms of sale</h2>
-        <p>La scansione gratuita e fornita cosi com'e. Il rapporto completo (49 EUR, pagamento unico) e il monitoraggio settimanale (19 EUR/mese/sito, cancellabile in qualsiasi momento) sono venduti tramite Stripe Checkout. Prezzi IVA inclusa ove applicabile. Il rapporto e un rapporto tecnico automatizzato che copre parte dei criteri WCAG 2.2; non e una consulenza legale e non garantisce la conformita legale del tuo sito.</p>
+        <p>La scansione gratuita e fornita cosi com'e. Il rapporto completo (49 EUR, pagamento unico) e il monitoraggio settimanale (19 EUR/mese/sito, cancellabile in qualsiasi momento) sono venduti tramite Stripe Checkout. IVA non applicabile, art. 293 B del Codice generale delle imposte francese (microimpresa): il prezzo indicato è il prezzo finale. Stripe emette una fattura PDF dopo il pagamento. Il rapporto e un rapporto tecnico automatizzato che copre parte dei criteri WCAG 2.2; non e una consulenza legale e non garantisce la conformita legale del tuo sito.</p>
       </div>
       <div className="card">
         <h2>Privacy</h2>

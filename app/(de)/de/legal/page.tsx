@@ -12,7 +12,7 @@ export default function LegalDe() {
       </div>
       <div className="card">
         <h2>Verkaufsbedingungen</h2>
-        <p>Der kostenlose Scan wird wie besehen bereitgestellt. Der vollstaendige Bericht (49 EUR, einmalig) und die woechentliche Ueberwachung (19 EUR/Monat/Seite, jederzeit kuendbar) werden ueber Stripe Checkout verkauft. Preise inkl. MwSt. Der Bericht ist ein automatisierter technischer Bericht, der einen Teil der WCAG-2.2-Kriterien abdeckt; er ist keine Rechtsberatung und garantiert keine Gesetzeskonformitaet Ihrer Website.</p>
+        <p>Der kostenlose Scan wird wie besehen bereitgestellt. Der vollstaendige Bericht (49 EUR, einmalig) und die woechentliche Ueberwachung (19 EUR/Monat/Seite, jederzeit kuendbar) werden ueber Stripe Checkout verkauft. Keine Umsatzsteuer gemäß Art. 293 B des französischen Steuergesetzbuchs (Kleinunternehmer): der angezeigte Preis ist der Endpreis. Nach der Zahlung stellt Stripe eine PDF-Rechnung aus. Der Bericht ist ein automatisierter technischer Bericht, der einen Teil der WCAG-2.2-Kriterien abdeckt; er ist keine Rechtsberatung und garantiert keine Gesetzeskonformitaet Ihrer Website.</p>
       </div>
       <div className="card">
         <h2>Datenschutz</h2>

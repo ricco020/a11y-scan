@@ -34,6 +34,14 @@ export async function createCheckout(plan: "report" | "monitor" | "pack", scanId
   params["success_url"] = mode === "subscription" ? `${SITE}/account` : `${SITE}/scan/${scanId}?paid=1&cs={CHECKOUT_SESSION_ID}`;
   params["cancel_url"] = `${SITE}/scan/${encodeURIComponent(scanId)}`;
   if (mode === "subscription") params["subscription_data[metadata][projet]"] = PROJECT;
+  // B2B buyers (agencies, shops) need an invoice with their VAT number to expense the purchase.
+  // Subscriptions already get a Stripe invoice each period; one-off payments need invoice_creation.
+  params["tax_id_collection[enabled]"] = "true";
+  if (mode === "payment") {
+    params["invoice_creation[enabled]"] = "true";
+    params["invoice_creation[invoice_data][footer]"] = "TVA non applicable, art. 293 B du CGI (VAT not applicable, French micro-enterprise).";
+    params["invoice_creation[invoice_data][metadata][projet]"] = PROJECT;
+  }
   const body = new URLSearchParams(params).toString();
   const r = await fetch(API + "/checkout/sessions", {
     method: "POST", headers: { Authorization: "Bearer " + sk, "Content-Type": "application/x-www-form-urlencoded" }, body,

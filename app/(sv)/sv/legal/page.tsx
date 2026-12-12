@@ -12,7 +12,7 @@ export default function LegalSV() {
       </div>
       <div className="card">
         <h2>Terms of sale</h2>
-        <p>Den gratis skanningen tillhandahalls i befintligt skick. Den fullstandiga rapporten (49 EUR, engangsbetalning) och veckoovervakningen (19 EUR/manad/sajt, alltid uppsagningsbar) saljs via Stripe Checkout. Priser inkl. moms dar tillämpligt. Rapporten ar en automatiserad teknisk rapport som tacker del av WCAG 2.2-kriterierna; den ar inte juridisk radgivning och garanterar inte din webbplats lagliga efterlevnad.</p>
+        <p>Den gratis skanningen tillhandahalls i befintligt skick. Den fullstandiga rapporten (49 EUR, engangsbetalning) och veckoovervakningen (19 EUR/manad/sajt, alltid uppsagningsbar) saljs via Stripe Checkout. Moms ej tillämplig, art. 293 B i franska skattelagen (mikroföretag): det visade priset är slutpriset. Stripe utfärdar en PDF-faktura efter betalning. Rapporten ar en automatiserad teknisk rapport som tacker del av WCAG 2.2-kriterierna; den ar inte juridisk radgivning och garanterar inte din webbplats lagliga efterlevnad.</p>
       </div>
       <div className="card">
         <h2>Privacy</h2>

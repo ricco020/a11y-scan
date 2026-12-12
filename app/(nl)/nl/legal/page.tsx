@@ -12,7 +12,7 @@ export default function LegalNL() {
       </div>
       <div className="card">
         <h2>Terms of sale</h2>
-        <p>De gratis scan wordt geleverd zoals hij is. Het volledige rapport (49 EUR, eenmalig) en de wekelijkse monitoring (19 EUR/maand/site, altijd opzegbaar) worden verkocht via Stripe Checkout. Prijzen incl. btw waar van toepassing. Het rapport is een geautomatiseerd technisch rapport dat een deel van de WCAG 2.2-criteria dekt; het is geen juridisch advies en garandeert geen wettelijke conformiteit van uw website.</p>
+        <p>De gratis scan wordt geleverd zoals hij is. Het volledige rapport (49 EUR, eenmalig) en de wekelijkse monitoring (19 EUR/maand/site, altijd opzegbaar) worden verkocht via Stripe Checkout. Geen btw van toepassing, art. 293 B van het Franse belastingwetboek (micro-onderneming): de getoonde prijs is de eindprijs. Na betaling geeft Stripe een PDF-factuur uit. Het rapport is een geautomatiseerd technisch rapport dat een deel van de WCAG 2.2-criteria dekt; het is geen juridisch advies en garandeert geen wettelijke conformiteit van uw website.</p>
       </div>
       <div className="card">
         <h2>Privacy</h2>
