@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Barrierefreiheitserklärung Generator kostenlos (BFSG, WCAG 2.2) | Site Access Check",
   description: "Erstellen Sie die Barrierefreiheitserklärung Ihrer Website als Text oder HTML, mit den Mängeln aus einem echten WCAG-2.2-Scan Ihrer Seite vorausgefüllt. Kostenlos, ohne Konto.",
   alternates: { canonical: U, languages: {"en": "https://siteaccesscheck.com/en/accessibility-statement-generator", "fr": "https://siteaccesscheck.com/fr/generateur-declaration-accessibilite", "de": "https://siteaccesscheck.com/de/barrierefreiheitserklaerung-generator", "nl": "https://siteaccesscheck.com/nl/toegankelijkheidsverklaring-generator", "it": "https://siteaccesscheck.com/it/generatore-dichiarazione-accessibilita", "es": "https://siteaccesscheck.com/es/generador-declaracion-accesibilidad", "sv": "https://siteaccesscheck.com/sv/tillganglighetsredogorelse-generator", "x-default": "https://siteaccesscheck.com/en/accessibility-statement-generator"} },
-  openGraph: { title: "Barrierefreiheitserklärung Generator kostenlos", url: U, siteName: "Site Access Check", type: "website" },
+  openGraph: { title: "Barrierefreiheitserklärung Generator kostenlos", url: U, siteName: "Site Access Check", type: "website", images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
 };
 export default function Page() {
   return (

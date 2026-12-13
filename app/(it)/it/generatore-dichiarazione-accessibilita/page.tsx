@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Generatore dichiarazione di accessibilità gratuito (WCAG 2.2, EAA) | Site Access Check",
   description: "Genera la dichiarazione di accessibilità del tuo sito in testo o HTML, con le non conformità compilate da una vera scansione WCAG 2.2 della tua pagina. Gratis, senza account.",
   alternates: { canonical: U, languages: {"en": "https://siteaccesscheck.com/en/accessibility-statement-generator", "fr": "https://siteaccesscheck.com/fr/generateur-declaration-accessibilite", "de": "https://siteaccesscheck.com/de/barrierefreiheitserklaerung-generator", "nl": "https://siteaccesscheck.com/nl/toegankelijkheidsverklaring-generator", "it": "https://siteaccesscheck.com/it/generatore-dichiarazione-accessibilita", "es": "https://siteaccesscheck.com/es/generador-declaracion-accesibilidad", "sv": "https://siteaccesscheck.com/sv/tillganglighetsredogorelse-generator", "x-default": "https://siteaccesscheck.com/en/accessibility-statement-generator"} },
-  openGraph: { title: "Generatore di dichiarazione di accessibilità gratuito", url: U, siteName: "Site Access Check", type: "website" },
+  openGraph: { title: "Generatore di dichiarazione di accessibilità gratuito", url: U, siteName: "Site Access Check", type: "website", images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
 };
 export default function Page() {
   return (

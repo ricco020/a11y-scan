@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Tillgänglighetsredogörelse generator gratis (WCAG 2.2, EAA) | Site Access Check",
   description: "Skapa din webbplats tillgänglighetsredogörelse som text eller HTML, med bristerna ifyllda från en riktig WCAG 2.2-skanning av din sida. Gratis, utan konto.",
   alternates: { canonical: U, languages: {"en": "https://siteaccesscheck.com/en/accessibility-statement-generator", "fr": "https://siteaccesscheck.com/fr/generateur-declaration-accessibilite", "de": "https://siteaccesscheck.com/de/barrierefreiheitserklaerung-generator", "nl": "https://siteaccesscheck.com/nl/toegankelijkheidsverklaring-generator", "it": "https://siteaccesscheck.com/it/generatore-dichiarazione-accessibilita", "es": "https://siteaccesscheck.com/es/generador-declaracion-accesibilidad", "sv": "https://siteaccesscheck.com/sv/tillganglighetsredogorelse-generator", "x-default": "https://siteaccesscheck.com/en/accessibility-statement-generator"} },
-  openGraph: { title: "Generator för tillgänglighetsredogörelse gratis", url: U, siteName: "Site Access Check", type: "website" },
+  openGraph: { title: "Generator för tillgänglighetsredogörelse gratis", url: U, siteName: "Site Access Check", type: "website", images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
 };
 export default function Page() {
   return (

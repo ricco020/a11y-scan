@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   title: "Toegankelijkheid website testen gratis (WCAG 2.2) | Site Access Check",
   description: "Test de toegankelijkheid van uw website gratis: WCAG 2.2-scan met axe-core in een echte browser, zonder account. Overtredingen per ernst, daarna volledig rapport (49 EUR) of wekelijkse monitoring.",
   alternates: { canonical: "https://siteaccesscheck.com/nl", languages: { "en": "https://siteaccesscheck.com/en","de": "https://siteaccesscheck.com/de","fr": "https://siteaccesscheck.com/fr","nl": "https://siteaccesscheck.com/nl","it": "https://siteaccesscheck.com/it","es": "https://siteaccesscheck.com/es","sv": "https://siteaccesscheck.com/sv", "x-default": "https://siteaccesscheck.com/en" } },
-  openGraph: { title: "Toegankelijkheid website testen gratis (WCAG 2.2) | Site Access Check", description: "Test de toegankelijkheid van uw website gratis: WCAG 2.2-scan met axe-core in een echte browser, zonder account. Overtredingen per ernst, daarna volledig rapport (49 EUR) of wekelijkse monitoring.", url: "https://siteaccesscheck.com/nl", siteName: "Site Access Check", type: "website" },
+  openGraph: { title: "Toegankelijkheid website testen gratis (WCAG 2.2) | Site Access Check", description: "Test de toegankelijkheid van uw website gratis: WCAG 2.2-scan met axe-core in een echte browser, zonder account. Overtredingen per ernst, daarna volledig rapport (49 EUR) of wekelijkse monitoring.", url: "https://siteaccesscheck.com/nl", siteName: "Site Access Check", type: "website", images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
 };
 const t = {
   h1: "Gratis WCAG 2.2-toegankelijkheidsscan van uw website",
