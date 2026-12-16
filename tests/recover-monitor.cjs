@@ -30,5 +30,9 @@ try {
   monitors[0].active = false; fs.writeFileSync('data/monitors.json', JSON.stringify(monitors));
   recoverMonitor(session); assert.equal(JSON.parse(fs.readFileSync('data/monitors.json'))[0].active, false);
   assert.equal(recoverMonitor({ ...session, metadata: { ...session.metadata, scanId: 'missing' } }), false);
+  fs.writeFileSync('data/monitors.json', '[]');
+  fs.writeFileSync('data/canceled-subscriptions.json', JSON.stringify(['sub_123']));
+  assert.equal(recoverMonitor(session), false);
+  assert.equal(JSON.parse(fs.readFileSync('data/monitors.json')).length, 0);
   console.log('Monitor recovery: verification, delivery, idempotency and cancellation OK');
 } finally { fs.rmSync(dir, { recursive: true, force: true }); }

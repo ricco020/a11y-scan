@@ -45,7 +45,8 @@ export async function POST(req: NextRequest) {
       const url = all[s.metadata.scanId]?.url;
       if (url) {
         const mons = readJson<any[]>("monitors.json", []);
-        if (!mons.some((m) => m.subscriptionId === s.subscription)) {
+        const canceled = readJson<string[]>("canceled-subscriptions.json", []);
+        if (!canceled.includes(s.subscription) && !mons.some((m) => m.subscriptionId === s.subscription)) {
           mons.push({ url, locale: all[s.metadata.scanId]?.locale || "en",
             email: s.customer_details?.email || s.customer_email || "",
             customerId: typeof s.customer === "string" && /^cus_[A-Za-z0-9]+$/.test(s.customer) ? s.customer : undefined,
@@ -58,6 +59,8 @@ export async function POST(req: NextRequest) {
   }
   if (ev.type === "customer.subscription.deleted") {
     const sub = ev.data.object;
+    const canceled = readJson<string[]>("canceled-subscriptions.json", []);
+    if (!canceled.includes(sub.id)) { canceled.push(sub.id); writeJson("canceled-subscriptions.json", canceled); }
     const mons = readJson<any[]>("monitors.json", []);
     const i = mons.findIndex((m) => m.subscriptionId === sub.id);
     if (i >= 0) { mons[i].active = false; writeJson("monitors.json", mons); }
