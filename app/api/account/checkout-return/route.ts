@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { publicOrigin } from '../../../../lib/public-origin';
 import { isRecoverableMonitor, recoverMonitor } from '../../../../lib/recover-monitor';
 
 export const runtime = 'nodejs';
@@ -19,6 +20,6 @@ export async function GET(req: NextRequest) {
       }
     } catch { /* Stripe retries the signed webhook if it could not be delivered. */ }
   }
-  const target = new URL('/account', req.url);
+  const target = new URL('/account', publicOrigin());
   return NextResponse.redirect(target, { status: 303, headers: { 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' } });
 }
