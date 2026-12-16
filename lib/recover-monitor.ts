@@ -16,6 +16,8 @@ export function isRecoverableMonitor(session: any, price: string): boolean {
 }
 
 export function recoverMonitor(session: any): boolean {
+  const canceled = readJson<string[]>('canceled-subscriptions.json', []);
+  if (canceled.includes(session.subscription.id)) return false;
   const scanId = session.metadata.scanId;
   const scan = readJson<Record<string, ScanRecord>>('scans.json', {})[scanId];
   if (!scan || scan.status !== 'done' || !scan.url) return false;
