@@ -19,6 +19,15 @@ const SEV: Record<string, Record<string, string>> = {
   nl: { critical: "kritiek", serious: "ernstig", moderate: "matig", minor: "klein" },
   sv: { critical: "kritisk", serious: "allvarlig", moderate: "måttlig", minor: "mindre" },
 };
+const MONITOR_CLEAN: Record<string, string> = {
+  en: "Monitor this page weekly for new accessibility issues.",
+  fr: "Surveillez cette page chaque semaine pour détecter de nouveaux problèmes d’accessibilité.",
+  de: "Überwachen Sie diese Seite wöchentlich auf neue Barrierefreiheitsprobleme.",
+  es: "Supervise esta página semanalmente para detectar nuevos problemas de accesibilidad.",
+  it: "Monitora questa pagina ogni settimana per rilevare nuovi problemi di accessibilità.",
+  nl: "Controleer deze pagina wekelijks op nieuwe toegankelijkheidsproblemen.",
+  sv: "Bevaka sidan varje vecka för nya tillgänglighetsproblem.",
+};
 const sev = (loc: string, k: string) => (SEV[loc] && SEV[loc][k]) || k;
 const IMP: Record<string, string> = { critical: "#fecaca", serious: "#fee2e2", moderate: "#fef3c7", minor: "#e0e7ff" };
 export default function ScanPage() {
@@ -98,7 +107,7 @@ export default function ScanPage() {
             <h2>{rec.result.totalViolations} {t.found}</h2>
             <p>{Object.entries(rec.result.counts).map(([k, n]) => <span key={k} className="badge" style={{ background: IMP[k] || "#e0e7ff", color: "#111", marginRight: 6, padding: "2px 8px", borderRadius: 4 }}>{sev(loc, k)}: {String(n)}</span>)}</p>
           </div>
-          {rec.result.totalViolations === 0 && <p>{t.none}</p>}
+          {rec.result.totalViolations === 0 && <><p>{t.none}</p><div className="card"><p>{MONITOR_CLEAN[loc] || MONITOR_CLEAN.en}</p><button className="btn" onClick={() => buy("monitor")}>{t.monitor}</button></div></>}
           <p>{loc === "fr" ? <a href={`/fr/generateur-declaration-accessibilite?scan=${id}`}>Générer la déclaration d'accessibilité de cette page à partir de ce scan (gratuit)</a> : <a href={`/en/accessibility-statement-generator?scan=${id}`}>Generate the accessibility statement for this page from this scan (free)</a>}</p>
           {v.length > 0 && !paid && buyBox}
           {v.length > 0 && (
