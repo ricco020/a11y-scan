@@ -43,6 +43,7 @@ async function runScan(id: string, url: string, locale?: string) {
     await page.waitForNetworkIdle({ idleTime: 800, timeout: 12000 }).catch(() => {});
     const httpStatus = resp ? resp.status() : 0;
     const probe = await page.evaluate(() => ({ title: document.title || "",
+      wordpress: !!document.querySelector('meta[name="generator"][content^="WordPress"], link[href*="/wp-content/"], script[src*="/wp-content/"], script[src*="/wp-includes/"]'),
       els: document.querySelectorAll("*").length, links: document.querySelectorAll("a[href]").length,
       // texte reel d une page minimale (titre + paragraphe) : example.com ou une page d accueil d une PME tient en 22 elements
       content: Array.from(document.querySelectorAll("h1,h2,p,li")).map((e) => ((e as HTMLElement).innerText || "").trim()).join(" ").length }));
@@ -75,6 +76,7 @@ async function runScan(id: string, url: string, locale?: string) {
       url, scannedAt: new Date().toISOString(), tool: "axe-core " + (((raw as any).testEngine && (raw as any).testEngine.version) || "4.14"),
       wcag: "WCAG 2.2 (2.1 A/AA tags + 2.2 AA where supported)",
       counts, totalViolations: violations.length, violations,
+      wordpress: probe.wordpress,
     };
     const done = readJson<Record<string, ScanRecord>>("scans.json", {});
     done[id] = { ...rec, status: "done", finishedAt: result.scannedAt, result };

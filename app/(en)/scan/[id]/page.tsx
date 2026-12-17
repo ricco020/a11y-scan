@@ -28,6 +28,12 @@ const MONITOR_CLEAN: Record<string, string> = {
   nl: "Controleer deze pagina wekelijks op nieuwe toegankelijkheidsproblemen.",
   sv: "Bevaka sidan varje vecka för nya tillgänglighetsproblem.",
 };
+const WP_RESCUE: Record<string, [string, string]> = {
+  en: ["WordPress site hacked or blocked? Cleanup for 299 EUR excl. VAT", "en"],
+  fr: ["Site WordPress piraté ou bloqué ? Nettoyage 299 EUR HT", "fr"],
+  de: ["WordPress-Website gehackt oder gesperrt? Bereinigung für 299 EUR zzgl. MwSt.", "de"],
+  es: ["¿Sitio WordPress hackeado o bloqueado? Limpieza por 299 EUR sin IVA", "es"],
+};
 const sev = (loc: string, k: string) => (SEV[loc] && SEV[loc][k]) || k;
 const IMP: Record<string, string> = { critical: "#fecaca", serious: "#fee2e2", moderate: "#fef3c7", minor: "#e0e7ff" };
 export default function ScanPage() {
@@ -135,6 +141,7 @@ export default function ScanPage() {
           )}
         </div>
       )}
+      {done && rec.result && rec.result.wordpress && (() => { const w = WP_RESCUE[loc] || WP_RESCUE.en; return <p className="card"><a href={`https://wpcarerescue.com/${w[1]}/?ref=siteaccesscheck`}>{w[0]}</a></p>; })()}
       {rec.status === "error" && <p style={{ color: "#b91c1c" }}>{String(rec.error).split("\n")[0]}</p>}
       {done && v.length > 5 && !paid && buyBox}
     </div>

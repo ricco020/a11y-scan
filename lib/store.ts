@@ -15,7 +15,7 @@ export function appendLine(name: string, line: string) {
 }
 export type ScanResult = {
   url: string; scannedAt: string; tool: string; wcag: string;
-  counts: Record<string, number>; totalViolations: number;
+  counts: Record<string, number>; totalViolations: number; wordpress?: boolean;
   violations: { id: string; impact: string; description: string; helpUrl: string; nodes: number; targets: string[]; fixes?: string[]; html?: string[] }[];
 };
 export type ScanRecord = {
